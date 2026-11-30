@@ -76,7 +76,7 @@ export function Solo({ go }: { go: Go }) {
             <button className="btn primary" onClick={() => void fresh()}>
               새 판
             </button>
-            <button className="btn ghost" onClick={() => go("/")}>
+            <button className="btn ghost" onClick={() => go("/signal")}>
               처음으로
             </button>
           </div>

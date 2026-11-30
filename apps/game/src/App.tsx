@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Account } from "./Account";
+import { Boxes } from "./Boxes";
+import { Hub } from "./Hub";
 import { api, ApiError, errorText, onUnauthorized } from "./api";
 import { Duel } from "./Duel";
 import { Lobby } from "./Lobby";
+import { Omok } from "./Omok";
 import { Solo } from "./Solo";
 
 export type Go = (path: string) => void;
 type Me = { username: string } | null | undefined;
 
-/** 라이브러리 없이 주소 하나로 화면을 고릅니다: / · /solo · /r/코드 · /account */
+/** 라이브러리 없이 주소 하나로 화면을 고릅니다: / · /signal · /solo · /r/코드 · /boxes · /omok · /account */
 function usePath(): [string, Go] {
   const [path, setPath] = useState(() => location.pathname);
   useEffect(() => {
@@ -42,7 +45,10 @@ export function App() {
   else if (room) screen = <Duel key={room} code={room} go={go} />;
   else if (path === "/solo") screen = <Solo go={go} />;
   else if (path === "/account") screen = <Account me={me} go={go} onLogout={() => setMe(null)} />;
-  else screen = <Lobby me={me} go={go} />;
+  else if (path === "/signal") screen = <Lobby me={me} go={go} />;
+  else if (path === "/boxes") screen = <Boxes go={go} />;
+  else if (path === "/omok") screen = <Omok go={go} />;
+  else screen = <Hub go={go} />;
 
   return (
     <>
@@ -51,7 +57,7 @@ export function App() {
           <a
             className="wordmark"
             href="/"
-            aria-label="Signal 처음으로"
+            aria-label="게임 목록으로"
             onClick={(e) => {
               e.preventDefault();
               go("/");
@@ -106,9 +112,9 @@ function Auth({ onDone, joining }: { onDone: (me: { username: string }) => void;
 
   return (
     <section className="auth">
-      <h1 className="title">Signal</h1>
+      <h1 className="title mono">mlnl games</h1>
       <p className="muted">
-        {joining ? `방 ${joining}에 들어가려면 로그인해 주세요.` : "9칸 수식을 숨기고, 신호등을 단서로 상대의 수식을 먼저 맞히는 1:1 추리 게임."}
+        {joining ? `방 ${joining}에 들어가려면 로그인해 주세요.` : "1:1 두뇌 게임 세 가지: Signal(수식 추리), 상자 7개, 입찰 오목."}
       </p>
       <div className="tabs" role="tablist">
         {(["login", "signup"] as const).map((m) => (
