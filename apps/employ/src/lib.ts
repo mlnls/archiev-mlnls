@@ -89,6 +89,7 @@ export const SOURCES: [string, string][] = [
   ["line", "라인"],
   ["kt", "KT"],
   ["greenhouse", "기업 채용페이지"],
+  ["wishket", "위시켓"],
 ];
 export const sourceLabel = (id: string) => SOURCES.find(([k]) => k === id)?.[1] ?? id;
 
