@@ -34,6 +34,17 @@ services:
       - cs-data:/data
     networks: [edge]
 
+  # 9칸 수식 추리 게임. 계정·세션·전적은 /data의 SQLite, 대전 방은 메모리에 있습니다
+  mlnl-game:
+    image: ${GAME_IMAGE:-ghcr.io/mlnls/archiev-mlnls/game:latest}
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      GAME_ORIGIN: https://game.${SITE_DOMAIN:?.env에 SITE_DOMAIN이 필요합니다}
+    volumes:
+      - game-data:/data
+    networks: [edge]
+
   mlnl-blog:
     image: ${BLOG_IMAGE:-ghcr.io/mlnls/archiev-mlnls/blog:latest}
     restart: unless-stopped
@@ -79,6 +90,7 @@ volumes:
   data:
   archive:
   cs-data:
+  game-data:
 
 networks:
   edge:
