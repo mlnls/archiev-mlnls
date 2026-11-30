@@ -10,6 +10,7 @@ export const JOB_SOURCES = [
   "line",
   "kt",
   "greenhouse",
+  "wishket",
 ] as const;
 export type JobSource = (typeof JOB_SOURCES)[number];
 
@@ -25,6 +26,7 @@ export const SOURCE_LABELS: Record<JobSource, string> = {
   line: "라인",
   kt: "KT",
   greenhouse: "기업 채용페이지",
+  wishket: "위시켓",
 };
 
 /** 공고 본문을 소스와 무관하게 같은 칸으로 나눈 형태 */
