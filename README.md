@@ -20,7 +20,7 @@
 ```bash
 pnpm install
 cp .env.example .env       # 값 채우기 (node scripts/hash-password.mjs '<비밀번호>')
-pnpm dev                   # api :4000, blog :3001, employ :3002, cv :3003, cs :3005
+pnpm dev                   # api :4000, blog :3001, employ :3002, cv :3003, cs :3005, game :3006(+서버 :4300)
 pnpm test                  # 전체 vitest
 pnpm batch:dry             # DB 저장 없이 수집기 동작 확인
 ```

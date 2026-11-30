@@ -56,6 +56,23 @@ cs.__SITE_DOMAIN__ {
 	}
 }
 
+game.__SITE_DOMAIN__ {
+	# 대전 방의 실시간 상태(SSE)는 압축하지 않고 바로 흘려보냅니다
+	@events path /api/rooms/*/events
+	handle @events {
+		reverse_proxy mlnl-game:4300 {
+			flush_interval -1
+		}
+	}
+	handle {
+		import mlnl_common
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy mlnl-game:4300
+	}
+}
+
 archiev.__SITE_DOMAIN__ {
 	import mlnl_common
 	header X-Robots-Tag "noindex, nofollow"
