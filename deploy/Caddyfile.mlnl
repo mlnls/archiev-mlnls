@@ -73,6 +73,11 @@ game.__SITE_DOMAIN__ {
 	}
 }
 
+coding.__SITE_DOMAIN__ {
+	import mlnl_common
+	reverse_proxy mlnl-coding:80
+}
+
 archiev.__SITE_DOMAIN__ {
 	import mlnl_common
 	header X-Robots-Tag "noindex, nofollow"
