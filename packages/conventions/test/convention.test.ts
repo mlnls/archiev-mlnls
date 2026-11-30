@@ -13,6 +13,7 @@ describe("scopeOfFile", () => {
     ["apps/cs/content/roadmap.mjs", "CS"],
     ["apps/cs-api/src/server.mjs", "CS"],
     ["apps/game/shared/rules.ts", "GAME"],
+    ["apps/coding/src/content/grid.ts", "CODING"],
     ["packages/core/src/job.ts", "COMMON"],
     ["README.md", "COMMON"],
     [".github/workflows/ci.yml", "COMMON"],

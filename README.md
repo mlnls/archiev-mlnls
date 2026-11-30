@@ -7,6 +7,7 @@
 | `apps/archive` | archiev.mlnl.54-116-117-190.sslip.io | 사진과 동영상 보관함 (혼자 쓰는 로그인) |
 | `apps/cs` | [cs.mlnl.cloud](https://cs.mlnl.cloud) | 컴퓨터 기초, 처음부터 끝까지 (26장짜리 책, 정적 HTML) |
 | `apps/cs-api` | cs.mlnl.cloud/api | 책의 계정과 학습 기록, 메모 저장 (Node 기본 기능, SQLite) |
+| `apps/coding` | [coding.mlnl.cloud](https://coding.mlnl.cloud) | 파이썬 코테 손풀기 (개념 하나에 문제 하나, 브라우저 안 Pyodide로 채점) |
 | `apps/employ` | employ.mlnl.54-116-117-190.sslip.io | 채용 공고 추천과 맞춤 이력서 (관리자 전용) |
 | `apps/employ-worker` | Mac에서 실행 | 이력서 요청을 Claude Code로 처리 |
 | `apps/api` | `/api/*` | Node.js(Hono) API, SQLite, 매일 8시 수집 |
@@ -20,7 +21,7 @@
 ```bash
 pnpm install
 cp .env.example .env       # 값 채우기 (node scripts/hash-password.mjs '<비밀번호>')
-pnpm dev                   # api :4000, blog :3001, employ :3002, cv :3003, cs :3005, game :3006(+서버 :4300)
+pnpm dev                   # api :4000, blog :3001, employ :3002, cv :3003, cs :3005, game :3006(+서버 :4300), coding :3007
 pnpm test                  # 전체 vitest
 pnpm batch:dry             # DB 저장 없이 수집기 동작 확인
 ```
