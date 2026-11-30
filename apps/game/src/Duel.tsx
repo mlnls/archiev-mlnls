@@ -92,7 +92,7 @@ export function Duel({ code, go }: { code: string; go: Go }) {
   async function leave() {
     if ((phase === "play" || phase === "setup") && view?.opp && !confirm("지금 나가면 기권패입니다. 나갈까요?")) return;
     await api(`/rooms/${code}/leave`, { json: {} }).catch(() => {});
-    go("/");
+    go("/signal");
   }
 
   async function copy() {
@@ -105,7 +105,7 @@ export function Duel({ code, go }: { code: string; go: Go }) {
     return (
       <div className="center">
         <p className="error">{fatal}</p>
-        <button className="btn" onClick={() => go("/")}>
+        <button className="btn" onClick={() => go("/signal")}>
           처음으로
         </button>
       </div>
@@ -119,7 +119,7 @@ export function Duel({ code, go }: { code: string; go: Go }) {
         <h1 className="title small">
           방 <span className="mono">{code}</span>
         </h1>
-        <span className="muted mono">{phase === "play" ? `${view.round}번째 차례` : ""}</span>
+        <span className="muted">{phase === "play" ? `${view.round}번째 차례` : ""}</span>
       </div>
 
       <div className="versus">

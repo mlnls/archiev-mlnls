@@ -31,7 +31,7 @@ export function Lobby({ me, go }: { me: { username: string }; go: Go }) {
   return (
     <div className="lobby">
       <section className="hero">
-        <h1 className="title">Signal</h1>
+        <h1 className="title mono">Signal</h1>
         <p className="lead">
           {me.username}님, 9칸짜리 참인 수식을 숨기고 신호등을 단서로 상대의 수식을 먼저 맞혀 보세요.
         </p>
