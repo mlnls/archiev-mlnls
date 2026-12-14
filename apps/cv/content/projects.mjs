@@ -196,10 +196,8 @@ export const projects = [
     title: "어울림",
     period: "벽촌 · 2026.10 – 현재",
     lead: "동작구 주민과 구의원이 함께 이야기하는 지역 커뮤니티의 사용자 사이트와 관리자를 개발했습니다.",
-    links: [
-      { href: "https://withlim.kr", label: "withlim.kr" },
-      { href: "https://admin.withlim.kr", label: "관리자" },
-    ],
+    // 사이트로 보내지 않습니다: 외부 링크 없음
+    links: [],
     role: "사용자 · 관리자 프론트엔드 전체",
     stack: ["Next.js", "Turborepo", "Tailwind CSS", "TipTap", "Lightsail"],
     notes: [
