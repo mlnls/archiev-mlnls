@@ -224,7 +224,7 @@ function projectPage(p, i) {
     <nav class="back" aria-label="이동"><a href="/">← 오승민 이력</a></nav>
     <header>
       <h1>${esc(p.title)}</h1>
-      <p class="meta">${esc(p.period)} · ${p.links.map(ext).join(" · ")}</p>
+      <p class="meta">${[esc(p.period), ...p.links.map(ext)].join(" · ")}</p>
       <p class="lead">${esc(p.lead)}</p>
       <p class="meta">역할: ${esc(p.role)}<br>기술: ${p.stack.map(esc).join(", ")}</p>
     </header>
