@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 검색엔진이 읽을 수 있는 첫 화면 | 오승민 포트폴리오</title>
+  <meta name="description" content="프론트엔드 · 로백스 홈페이지. 검색엔진도 AI도 읽을 내용이 없던 홈페이지 — 로백스 홈페이지는 사람에게는 잘 보여도, 검색엔진과 AI에게는 빈 HTML이었습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/seo-first-html/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/seo-first-html/">
+  <meta property="og:title" content="1.2 검색엔진이 읽을 수 있는 첫 화면 | 오승민 포트폴리오">
+  <meta property="og:description" content="프론트엔드 · 로백스 홈페이지. 검색엔진도 AI도 읽을 내용이 없던 홈페이지 — 로백스 홈페이지는 사람에게는 잘 보여도, 검색엔진과 AI에게는 빈 HTML이었습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/seo-first-html/07.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/seo-first-html/#case",
+    "url": "https://mlnl.site/portfolio/seo-first-html/",
+    "headline": "1.2 검색엔진이 읽을 수 있는 첫 화면",
+    "description": "프론트엔드 · 로백스 홈페이지. 검색엔진도 AI도 읽을 내용이 없던 홈페이지 — 로백스 홈페이지는 사람에게는 잘 보여도, 검색엔진과 AI에게는 빈 HTML이었습니다.",
+    "image": "https://mlnl.site/portfolio/seo-first-html/07.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">01 프론트엔드 · 로백스 홈페이지</p>
+      <h1><span class="no">1.2</span>검색엔진이 읽을 수 있는 첫 화면</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>검색엔진도 AI도 읽을 내용이 없던 홈페이지</h2>
+        <p class="slide-lead">로백스 홈페이지는 사람에게는 잘 보여도, 검색엔진과 AI에게는 빈 HTML이었습니다.</p>
+        <figure><a href="/portfolio/seo-first-html/07.webp"><img src="/portfolio/seo-first-html/07.webp" width="1600" height="900" alt="1.2 검색엔진이 읽을 수 있는 첫 화면 · 문제: 검색엔진도 AI도 읽을 내용이 없던 홈페이지" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="code"><div class="code-head"><span class="file">이전 홈페이지의 첫 HTML (React SPA)</span><span class="lang">HTML</span></div><pre><code><span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;ko&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>법무법인 로백스<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+    ...
+  <span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">noscript</span>&gt;</span>You need to enable JavaScript
+        to run this app.<span class="hljs-tag">&lt;/<span class="hljs-name">noscript</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;root&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+          <ul><li><code>&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</code> → <b>본문 0자</b></li></ul>
+          <div class="table"><table><thead><tr><th>읽으려던 정보</th><th>이전 상태</th></tr></thead><tbody><tr><td>(SEO) 페이지 전체 주소</td><td>사이트맵 없음</td></tr><tr><td>(SEO) 페이지별 제목 · 설명</td><td>모든 페이지가 동일</td></tr><tr><td>(SEO) 업무분야 상세 링크</td><td>눌러야만 주소가 나옴</td></tr><tr><td>(SEO) 이미지 설명</td><td>67장 중 40장 누락</td></tr><tr><td>(GEO) 본문</td><td>JS 실행 전에는 비어 있음</td></tr><tr><td>(GEO) 법인 · 변호사 관계</td><td>구조화 데이터 없음</td></tr></tbody></table></div>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>Next.js로 옮기고 SEO와 GEO를 차례로</h2>
+        <p class="slide-lead">본문이 비어 있으면 SEO도 GEO도 소용이 없어, 첫 HTML을 완성하는 일부터 시작했습니다.</p>
+        <figure><a href="/portfolio/seo-first-html/08.webp"><img src="/portfolio/seo-first-html/08.webp" width="1600" height="900" alt="1.2 검색엔진이 읽을 수 있는 첫 화면 · 해결: Next.js로 옮기고 SEO와 GEO를 차례로" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <ol><li><b>읽히게</b> (Next.js로 전환)<ul><li><b>서버에서 본문까지 완성</b> JS를 실행하지 않는 봇도 읽음</li><li><b>페이지 성격별 렌더링</b> 메인 ISR · 상담 SSG · 소식 SSR</li><li><b>이미지 WebP · 지연 로딩</b> 기기 크기에 맞춰 변환</li></ul></li><li><b>찾아지게</b> (SEO)<ul><li><b>사이트맵을 1시간마다 갱신</b> 목록 뒤쪽의 오래된 글까지 안내</li><li><b>페이지별 제목 · 설명</b> 공식 주소 지정, 404는 색인 제외</li><li><b>카드를 실제 링크로</b> 봇이 상세 주소를 따라갈 수 있음</li></ul></li><li><b>이해되게</b> (GEO)<ul><li><b>JSON-LD로 관계 표시</b> 법인 · 변호사 · 기사 · 업무분야</li><li><b>대표 제목을 내용 그대로</b> 업무분야 · 구성원 · 법인소식</li><li><b>이미지마다 설명</b> 변호사 이름과 직함, 기사 제목</li></ul></li></ol>
+          <p><b>직접 찾아 보완한 것</b></p>
+          <ul><li><b>메뉴 링크</b> 첫 HTML에 빠져 있어 포함되도록 수정</li><li><b>새 글 반영</b> 관리자가 저장하면 캐시를 바로 갱신</li><li><b>운영 비용</b> k6로 재보고 고정 요금 서버로 이전</li><li><b>검색 유입</b> Search Console 지표를 관리자 화면에 추가</li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>JS 없이도 본문과 구조화 데이터가 그대로 읽히는 HTML</h2>
+        <p class="slide-lead">운영 중인 lawvax.co.kr을 JS 없이 받아 확인한 값입니다.</p>
+        <figure><a href="/portfolio/seo-first-html/09.webp"><img src="/portfolio/seo-first-html/09.webp" width="1600" height="900" alt="1.2 검색엔진이 읽을 수 있는 첫 화면 · 결과: JS 없이도 본문과 구조화 데이터가 그대로 읽히는 HTML" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="table"><table><thead><tr><th>확인한 것</th><th>이전</th><th>지금</th></tr></thead><tbody><tr><td>첫 HTML 본문</td><td>0자</td><td><b>메인 약 7,000자</b></td></tr><tr><td>사이트맵</td><td>없음</td><td><b>주소 377개</b></td></tr><tr><td>제목 · 설명</td><td>모든 페이지 동일</td><td><b>페이지마다 다름</b></td></tr><tr><td>구조화 데이터</td><td>없음</td><td><b>법인 · 변호사 · 기사 · 업무</b></td></tr><tr><td>이미지 설명</td><td>67장 중 40장 누락</td><td><b>누락 0장 (주요 7개 페이지)</b></td></tr><tr><td>없는 주소</td><td>메인으로 이동</td><td><b>404로 응답</b></td></tr><tr><td>메인 용량</td><td>14.1MB</td><td><b>0.73MB (영상 넣기 전, 로컬)</b></td></tr></tbody></table></div>
+          <p>(화면: Lighthouse https://lawvax.co.kr/ SEO 100)</p>
+          <div class="code"><div class="code-head"><span class="file">JS 없이 받아 보기</span><span class="lang">Bash</span></div><pre><code>$ curl -s https://lawvax.co.kr/sitemap.xml
+  | grep -o <span class="hljs-string">&quot;&lt;loc&gt;&quot;</span> | <span class="hljs-built_in">wc</span> -l
+377
+
+$ curl -s -o /dev/null -w <span class="hljs-string">&quot;%{http_code}&quot;</span>
+  https://lawvax.co.kr/no-such-page
+404</code></pre></div>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/cache-by-data/">← 1.1 데이터마다 다른 갱신 주기</a><a href="/portfolio/lighthouse-72-99/">1.3 72점이던 첫 화면 성능을 99점으로 →</a></nav>
+  </main>
+</body>
+</html>

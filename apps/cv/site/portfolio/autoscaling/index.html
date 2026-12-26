@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 몰릴 때만 늘어나는 서버 | 오승민 포트폴리오</title>
+  <meta name="description" content="인프라 자동화 · 제주이어드림. 신청이 몰려도 서버를 늘리기 어렵던 구조 — 제주이어드림은 상담 신청이 열리면 접속이 몰리는데, S3와 CloudFront 구성으로는 대응이 어려웠습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/autoscaling/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/autoscaling/">
+  <meta property="og:title" content="3.2 몰릴 때만 늘어나는 서버 | 오승민 포트폴리오">
+  <meta property="og:description" content="인프라 자동화 · 제주이어드림. 신청이 몰려도 서버를 늘리기 어렵던 구조 — 제주이어드림은 상담 신청이 열리면 접속이 몰리는데, S3와 CloudFront 구성으로는 대응이 어려웠습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/autoscaling/34.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/autoscaling/#case",
+    "url": "https://mlnl.site/portfolio/autoscaling/",
+    "headline": "3.2 몰릴 때만 늘어나는 서버",
+    "description": "인프라 자동화 · 제주이어드림. 신청이 몰려도 서버를 늘리기 어렵던 구조 — 제주이어드림은 상담 신청이 열리면 접속이 몰리는데, S3와 CloudFront 구성으로는 대응이 어려웠습니다.",
+    "image": "https://mlnl.site/portfolio/autoscaling/34.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">03 인프라 자동화 · 제주이어드림</p>
+      <h1><span class="no">3.2</span>몰릴 때만 늘어나는 서버</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>신청이 몰려도 서버를 늘리기 어렵던 구조</h2>
+        <p class="slide-lead">제주이어드림은 상담 신청이 열리면 접속이 몰리는데, S3와 CloudFront 구성으로는 대응이 어려웠습니다.</p>
+        <figure><a href="/portfolio/autoscaling/34.webp"><img src="/portfolio/autoscaling/34.webp" width="1600" height="900" alt="3.2 몰릴 때만 늘어나는 서버 · 문제: 신청이 몰려도 서버를 늘리기 어렵던 구조" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>기존 구성</b></p>
+          <ol><li><b>사용자</b> 상담 신청</li><li><b>CloudFront</b> 파일 전달</li><li><b>S3</b> 프론트 파일 보관</li><li><b>Next 서버</b> 확장이 어려움</li></ol>
+          <p><b>접속 흐름</b> 개념도</p>
+          <ol><li>평소</li><li>상담 신청 오픈</li><li>평소</li></ol>
+          <ul><li><b>수평 · 수직 확장이 어려움</b> 몰리는 시간에 맞춰 Next 서버를 늘리거나 키울 수 없음</li><li><b>ISR을 쓰지 않아 무거움</b> 만들어 둔 화면을 재사용하지 못하고 방문할 때마다 새로 불러옴</li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>인프라를 코드로 두고 요청 수에 맞춰 자동 확장</h2>
+        <p class="slide-lead">Next 서버를 EC2에 띄우고, CloudFormation 코드로 요청 수에 따라 늘고 줄게 했습니다.</p>
+        <figure><a href="/portfolio/autoscaling/35.webp"><img src="/portfolio/autoscaling/35.webp" width="1600" height="900" alt="3.2 몰릴 때만 늘어나는 서버 · 해결: 인프라를 코드로 두고 요청 수에 맞춰 자동 확장" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>CloudFormation 템플릿</b></p>
+          <ol><li><b>사용자</b> 상담 신청</li><li><b>로드밸런서</b> 요청 분산</li><li><b>Auto Scaling 그룹</b> ② 평소 1대 → 최대 5대 — 점선은 몰릴 때 늘어나는 서버</li></ol>
+          <ul><li><b>③ 대상당 요청 2,000</b> Target Tracking 기준</li><li><b>① 준비 시간 120초</b> 이 시간엔 교체하지 않음</li></ul>
+          <div class="code"><div class="code-head"><span class="file">deploy.yml 일부 (CloudFormation)</span><span class="lang">YAML</span></div><pre><code><span class="hljs-attr">FrontendASG:</span>
+  <span class="hljs-attr">Type:</span> <span class="hljs-string">AWS::AutoScaling::AutoScalingGroup</span>
+  <span class="hljs-attr">Properties:</span>
+    <span class="hljs-attr">HealthCheckType:</span> <span class="hljs-string">ELB</span>
+    <span class="hljs-attr">HealthCheckGracePeriod:</span> <span class="hljs-number">120</span>
+    <span class="hljs-attr">MinSize:</span> <span class="hljs-number">1</span>
+    <span class="hljs-attr">MaxSize:</span> <span class="hljs-number">5</span>
+
+<span class="hljs-attr">ReqScalingPolicy:</span>
+  <span class="hljs-attr">Type:</span> <span class="hljs-string">AWS::AutoScaling::ScalingPolicy</span>
+  <span class="hljs-attr">Properties:</span>
+    <span class="hljs-attr">PolicyType:</span> <span class="hljs-string">TargetTrackingScaling</span>
+    <span class="hljs-attr">TargetTrackingConfiguration:</span>
+      <span class="hljs-attr">PredefinedMetricSpecification:</span>
+        <span class="hljs-attr">PredefinedMetricType:</span> <span class="hljs-string">ALBRequestCountPerTarget</span>
+      <span class="hljs-attr">TargetValue:</span> <span class="hljs-number">2000</span></code></pre></div>
+          <p>(코드 표시: ① <code>HealthCheckGracePeriod: 120</code>, ② <code>MinSize: 1</code> · <code>MaxSize: 5</code>, ③ <code>PredefinedMetricType: ALBRequestCountPerTarget</code> · <code>TargetValue: 2000</code>)</p>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="process">
+        <h2 id="process"><span class="tag">과정</span>빌드부터 배포까지 Jenkins 한 번에</h2>
+        <p class="slide-lead">배포도 코드를 따라가도록, Jenkins 파이프라인 하나로 빌드부터 스택 배포까지 묶었습니다.</p>
+        <figure><a href="/portfolio/autoscaling/36.webp"><img src="/portfolio/autoscaling/36.webp" width="1600" height="900" alt="3.2 몰릴 때만 늘어나는 서버 · 과정: 빌드부터 배포까지 Jenkins 한 번에" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>Jenkins 파이프라인</b></p>
+          <ol><li><b>amd64 이미지 빌드</b><ul><li>Docker로 linux/amd64</li><li>실행에 필요한 파일만 추출</li><li>tar.gz 하나로 압축</li></ul></li><li><b>S3 업로드</b><ul><li>빌드 번호 · 날짜별 폴더</li><li>이전 버전을 덮지 않음</li><li>서버가 받아 갈 위치</li></ul></li><li><b>스택 배포</b><ul><li>deploy.yml 한 파일로 정의</li><li>버전마다 새 스택 생성</li><li>서버 대수와 기준도 포함</li></ul></li></ol>
+          <p><b>EC2 서버</b></p>
+          <ol start="4"><li><b>서버 실행</b><ul><li>S3에서 받아 바로 시작</li><li>응답이 올 때까지 확인</li><li>요청에 따라 1대에서 5대</li></ul></li></ol>
+          <ul><li><b>사라진 단계</b> <s>AWS 콘솔에 들어가 설정을 손으로 바꾸는 단계</s></li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>피크엔 최대 5대, 평소엔 1대 서버 비용도 함께 절감</h2>
+        <p class="slide-lead">이제 서버 수는 요청 수에 따라 1대에서 5대 사이로 알아서 바뀝니다.</p>
+        <figure><a href="/portfolio/autoscaling/37.webp"><img src="/portfolio/autoscaling/37.webp" width="1600" height="900" alt="3.2 몰릴 때만 늘어나는 서버 · 결과: 피크엔 최대 5대, 평소엔 1대 서버 비용도 함께 절감" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p>(요청 그래프: 기준선 &quot;기준 대상당 요청 2,000&quot; — 평소엔 기준선 아래, 상담 신청 오픈 때 기준선 위로 솟았다가 신청이 끝나면 다시 내려감. 요청 흐름은 개념도)</p>
+          <div class="table"><table><thead><tr><th></th><th>평소</th><th>상담 신청 오픈</th><th>신청이 끝나면</th></tr></thead><tbody><tr><td>서버</td><td><b>1대</b></td><td><b>최대 5대</b></td><td><b>1대</b></td></tr><tr><td>동작</td><td><b>최소 1대로 유지</b> 신청이 없는 시간에는 한 대만 실행</td><td><b>기준을 넘으면 서버 추가</b> 새 서버는 120초 준비 후 상태 확인</td><td><b>요청이 줄면 자동 축소</b> 늘어난 서버를 내리고 다시 한 대로</td></tr></tbody></table></div>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/vpn-deploy/">← 3.1 VPN 서버에 머지 한 번으로 배포</a><a href="/portfolio/legacy-php/">3.3 레거시 사이트를 팀 컨벤션으로 마이그레이션 →</a></nav>
+  </main>
+</body>
+</html>

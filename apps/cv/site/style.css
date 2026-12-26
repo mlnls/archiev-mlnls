@@ -325,5 +325,85 @@ h4 a.go::after, h3 a.go::after { content: " →"; color: var(--muted); transitio
   .doc .back, .doc .others, .doc .pager, .doc .toc { display: none; }
 }
 
-/* 경력: 프로젝트 아래에는 스택만 */
-.stack { margin-top: 2px; color: var(--muted); font-size: 13px; }
+/* ---------- 이력서 본문 ---------- */
+.about { margin: calc(-1 * clamp(24px, 5vw, 48px)) 0 clamp(40px, 7vw, 64px); max-width: 40em; color: var(--soft); line-height: 1.8; }
+.about b, .proj b, .desc b { font-weight: 600; color: var(--strong); }
+.org-desc { margin-top: 2px; color: var(--soft); font-size: 14px; }
+.org + .org-desc { margin-top: 6px; }
+
+/* 프로젝트 한 줄: 왼쪽에 이름 · 기간 · 링크, 오른쪽에 요약 · 한 일 · 스택 */
+.proj { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 0 24px; padding-top: 24px; }
+.proj + .proj { margin-top: 24px; border-top: 1px solid var(--rule); }
+.hint + .proj { margin-top: 0; padding-top: 16px; }
+.proj .icon { display: block; width: 18px; height: 18px; margin-bottom: 6px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; object-fit: contain; }
+.proj .client { color: var(--muted); font-size: 13px; }
+.proj h4 { margin-top: 1px; line-height: 1.45; }
+.proj .date { margin-top: 2px; }
+.proj .ext { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px; font-size: 13px; }
+.proj .ext a { color: var(--soft); }
+.proj .sum { font-weight: 500; }
+.proj ul { margin-top: 6px; font-size: 14px; color: var(--soft); }
+.proj li { color: inherit; }
+.stack { margin-top: 8px; color: var(--muted); font-size: 13px; }
+/* 프로젝트 → 포트폴리오 사례 */
+.proj ul.cases { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 10px; font-size: 13px; }
+.proj .cases li { padding: 0; margin: 0; }
+.proj .cases li::before { content: none; }
+.proj .cases a {
+  display: inline-block; padding: 2px 9px; border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--soft); text-decoration: none; transition: border-color 160ms ease-out, color 160ms ease-out;
+}
+.proj .cases .no { margin-right: 6px; color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .proj .cases a:hover { border-color: var(--muted); color: var(--strong); } }
+@media (prefers-reduced-motion: reduce) { .proj .cases a { transition: none; } }
+
+.desc { margin-top: 2px; color: var(--soft); font-size: 14px; }
+.sub { margin-left: 6px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .proj { grid-template-columns: minmax(0, 1fr); }
+  .proj .meta { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 8px; }
+  .proj .meta > :not(.icon) { grid-column: 2; }
+  .proj .icon { grid-row: 1 / span 2; margin: 0; }
+  .proj .detail { margin-top: 10px; }
+  .sub { display: block; margin-left: 0; }
+}
+
+@media print {
+  .proj { break-inside: avoid; }
+  .hint { display: none; }
+}
+
+/* ---------- 포트폴리오 (/portfolio/...) ---------- */
+.doc.wide { max-width: 1000px; }
+.doc .kicker { color: var(--muted); font-size: 13px; }
+.doc h1 .no, .doc .theme h2 .no { margin-right: 10px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.doc .kicker + h1 { margin-top: 4px; }
+
+/* 목차: 주제마다 사례 목록 */
+.doc .theme { display: block; padding: 28px 0 0; border-top: 0; }
+.doc .theme h2 { font-size: 17px; font-weight: 700; color: var(--ink); }
+.doc .theme .list .no { width: 2.2em; }
+
+/* 사례: 슬라이드 한 장씩 제목 · 설명 · 그림 · 글로 읽기 */
+.doc .post .slide { display: block; padding: 0; border-top: 0; }
+.doc .post .slide + .slide { margin-top: 56px; }
+.doc .post .slide h2 { margin-top: 36px; }
+.doc .post .slide h2 .tag {
+  display: inline-block; margin-right: 10px; padding: 1px 8px; border-radius: 999px;
+  background: var(--code-bg); color: var(--accent); font-size: 13px; font-weight: 700; vertical-align: 2px;
+}
+.doc .post .slide-lead { margin-top: 8px; color: var(--soft); font-size: 15px; }
+.doc .post .slide figure { margin: 18px 0 0; }
+.doc .post .slide figure img { width: 100%; background: #fff; }
+.doc .post details { margin-top: 12px; font-size: 15px; line-height: 1.8; }
+.doc .post details > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+@media (hover: hover) { .doc .post details > summary:hover { color: var(--strong); } }
+.doc .post details[open] > summary { margin-bottom: 12px; }
+.doc .post details > * + * { margin-top: 14px; }
+.doc .post details ul ul { margin-top: 4px; }
+
+@media print {
+  .doc .post details { display: none; }
+  .doc .post .slide { break-inside: avoid; }
+}

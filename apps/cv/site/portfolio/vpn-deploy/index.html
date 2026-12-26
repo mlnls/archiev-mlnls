@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 VPN 서버에 머지 한 번으로 배포 | 오승민 포트폴리오</title>
+  <meta name="description" content="인프라 자동화 · 법조인대관. 사람이 서버에 들어가 배포하고 버전 이력도 두 곳에 따로 — 법조인대관을 테섭과 본섭에 직접 배포했고, 도커와 깃허브에 이력이 나뉘어 롤백할 때 싱크가 맞지 않았습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/vpn-deploy/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/vpn-deploy/">
+  <meta property="og:title" content="3.1 VPN 서버에 머지 한 번으로 배포 | 오승민 포트폴리오">
+  <meta property="og:description" content="인프라 자동화 · 법조인대관. 사람이 서버에 들어가 배포하고 버전 이력도 두 곳에 따로 — 법조인대관을 테섭과 본섭에 직접 배포했고, 도커와 깃허브에 이력이 나뉘어 롤백할 때 싱크가 맞지 않았습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/vpn-deploy/30.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/vpn-deploy/#case",
+    "url": "https://mlnl.site/portfolio/vpn-deploy/",
+    "headline": "3.1 VPN 서버에 머지 한 번으로 배포",
+    "description": "인프라 자동화 · 법조인대관. 사람이 서버에 들어가 배포하고 버전 이력도 두 곳에 따로 — 법조인대관을 테섭과 본섭에 직접 배포했고, 도커와 깃허브에 이력이 나뉘어 롤백할 때 싱크가 맞지 않았습니다.",
+    "image": "https://mlnl.site/portfolio/vpn-deploy/30.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">03 인프라 자동화 · 법조인대관</p>
+      <h1><span class="no">3.1</span>VPN 서버에 머지 한 번으로 배포</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>사람이 서버에 들어가 배포하고 버전 이력도 두 곳에 따로</h2>
+        <p class="slide-lead">법조인대관을 테섭과 본섭에 직접 배포했고, 도커와 깃허브에 이력이 나뉘어 롤백할 때 싱크가 맞지 않았습니다.</p>
+        <figure><a href="/portfolio/vpn-deploy/30.webp"><img src="/portfolio/vpn-deploy/30.webp" width="1600" height="900" alt="3.1 VPN 서버에 머지 한 번으로 배포 · 문제: 사람이 서버에 들어가 배포하고 버전 이력도 두 곳에 따로" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>배포</b> 서버까지 직접 접속</p>
+          <ol><li><b>내 맥</b> VPN 켜기</li><li><b>VPN</b> 허용된 IP로 변경</li><li><b>베스천</b> pem 키로 접속</li><li><b>서버</b> SSH 접속</li></ol>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Text</span></div><pre><code>docker pull → stop → run</code></pre></div>
+          <p>매번 직접 입력</p>
+          <div class="table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>테섭 먼저</td><td>확인한 뒤 본섭에 한 번 더 배포</td></tr><tr><td>본섭 핫픽스</td><td>사람이 서버에서 바로 적용하고 관리</td></tr></tbody></table></div>
+          <p><b>이력</b> 도커와 깃허브 이중 관리</p>
+          <ul><li><b>Docker Hub</b> 버전으로 기록</li></ul>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Text</span></div><pre><code>REPOSITORY                     TAG
+lawtimes/lawtimes-lawman-front v1.8.11</code></pre></div>
+          <ul><li><b>GitHub</b> 커밋으로만 기록</li></ul>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Text</span></div><pre><code>a567695  LPP-30 Fix ticket history pagination
+d93877e  Add lawman profile share button</code></pre></div>
+          <ul><li>✕ 어느 커밋이 어느 버전인지 서로 싱크가 어긋남</li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>VPN 안 베스천에 러너를 두고 머지하면 바로 배포</h2>
+        <p class="slide-lead">VPN 설정은 그대로 두고, 베스천 안의 러너가 GitHub에서 배포 작업을 가져옵니다.</p>
+        <figure><a href="/portfolio/vpn-deploy/31.webp"><img src="/portfolio/vpn-deploy/31.webp" width="1600" height="900" alt="3.1 VPN 서버에 머지 한 번으로 배포 · 해결: VPN 안 베스천에 러너를 두고 머지하면 바로 배포" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>GitHub</b></p>
+          <ul><li><b>PR 머지</b> dev · main</li><li><b>GitHub Actions</b> 버전 계산 · 이미지 빌드</li></ul>
+          <p><b>사내 VPN 안</b> (외부 접속은 VPN IP만 허용)</p>
+          <ul><li><b>베스천 서버</b> self-hosted 러너 — main · dev 작업만 받음</li><li><b>본섭</b> main 머지 — :3000 · :3001</li><li><b>테섭</b> dev · main 머지 — :3001</li></ul>
+          <ol><li>① 워크플로 실행: PR 머지 → GitHub Actions</li><li>② 이미지 push: GitHub Actions → Docker Hub (v1.8.45 · v1.8.45-test)</li><li>③ 작업 가져감: 베스천 서버 → GitHub Actions (나가는 연결만 사용)</li><li>④ SSH: 베스천 서버 → 본섭, 테섭</li><li>⑤ 새 이미지 pull: Docker Hub → 본섭, 테섭</li></ol>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="process">
+        <h2 id="process"><span class="tag">과정</span>브랜치로 배포할 곳을 정하고 PR 라벨로 버전을 통일</h2>
+        <p class="slide-lead">머지 한 번에 GitHub 태그와 Docker 이미지에 같은 버전이 함께 기록됩니다.</p>
+        <figure><a href="/portfolio/vpn-deploy/32.webp"><img src="/portfolio/vpn-deploy/32.webp" width="1600" height="900" alt="3.1 VPN 서버에 머지 한 번으로 배포 · 과정: 브랜치로 배포할 곳을 정하고 PR 라벨로 버전을 통일" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <ol><li><b>dev</b> 에 머지 → 배포 → <b>테섭</b> 머지할 때마다 순번 증가 <code>v1.8.45-test.1</code></li><li><b>main</b> 에 머지 → <b>본섭</b> 배포 후 릴리스 노트 작성 <code>v1.8.45</code></li><li><b>main</b> 에 머지 → <b>테섭</b> 본섭과 같은 버전 <code>v1.8.45-test</code></li><li>main → dev: 자동 머지로 dev도 최신 유지</li></ol>
+          <div class="table"><table><thead><tr><th>PR 라벨</th><th>v1.8.44 다음 버전</th></tr></thead><tbody><tr><td><code>release:patch</code></td><td><code>v1.8.45</code> 기본값 · 자동으로 붙음</td></tr><tr><td><code>release:minor</code></td><td><code>v1.9.0</code> 페이지 단위 · 리뉴얼</td></tr><tr><td><code>release:major</code></td><td><code>v2.0.0</code></td></tr></tbody></table></div>
+          <div class="table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>GitHub 태그</td><td><code>lawpeople-v1.8.45</code></td></tr><tr><td>Docker 이미지</td><td><code>lawman-front:v1.8.45</code></td></tr></tbody></table></div>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>본섭과 테섭을 GitHub 하나에서 관리</h2>
+        <p class="slide-lead">배포도 버전도 롤백도 이제 GitHub 안에서 끝납니다.</p>
+        <figure><a href="/portfolio/vpn-deploy/33.webp"><img src="/portfolio/vpn-deploy/33.webp" width="1600" height="900" alt="3.1 VPN 서버에 머지 한 번으로 배포 · 결과: 본섭과 테섭을 GitHub 하나에서 관리" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="table"><table><thead><tr><th></th><th>이전</th><th>지금</th></tr></thead><tbody><tr><td>배포</td><td>VPN부터 서버까지 직접 접속</td><td><b>PR 머지 한 번이면 끝</b></td></tr><tr><td>본섭 · 테섭</td><td>서버마다 따로 교체</td><td><b>main 머지로 같은 버전을 함께 배포</b></td></tr><tr><td>버전</td><td>도커는 버전, 깃허브는 커밋</td><td><b>깃허브 태그와 도커 이미지가 같은 번호</b></td></tr><tr><td>배포 실패</td><td>사람이 서버에서 직접 확인</td><td><b>60초 응답 없으면 그 포트만 자동 복구</b></td></tr><tr><td>롤백</td><td>팀원끼리 버전 싱크가 어긋남</td><td><b>버전만 입력하면 빌드 없이 교체</b></td></tr></tbody></table></div>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/ota/">← 2.4 앱 스토어 심사 없이 내보내는 수정</a><a href="/portfolio/autoscaling/">3.2 몰릴 때만 늘어나는 서버 →</a></nav>
+  </main>
+</body>
+</html>
