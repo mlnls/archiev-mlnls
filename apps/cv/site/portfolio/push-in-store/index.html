@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.2 매장에서 찾은 알림 오류 | 오승민 포트폴리오</title>
+  <meta name="description" content="기타 · 마켓:D. 알림을 누르면 3분까지 걸린다는 매장 — 코드를 보고 짐작한 원인은 있었지만, 확신할 수 없어 매장에 직접 가기로 했습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/push-in-store/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/push-in-store/">
+  <meta property="og:title" content="4.2 매장에서 찾은 알림 오류 | 오승민 포트폴리오">
+  <meta property="og:description" content="기타 · 마켓:D. 알림을 누르면 3분까지 걸린다는 매장 — 코드를 보고 짐작한 원인은 있었지만, 확신할 수 없어 매장에 직접 가기로 했습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/push-in-store/45.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/push-in-store/#case",
+    "url": "https://mlnl.site/portfolio/push-in-store/",
+    "headline": "4.2 매장에서 찾은 알림 오류",
+    "description": "기타 · 마켓:D. 알림을 누르면 3분까지 걸린다는 매장 — 코드를 보고 짐작한 원인은 있었지만, 확신할 수 없어 매장에 직접 가기로 했습니다.",
+    "image": "https://mlnl.site/portfolio/push-in-store/45.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">04 기타 · 마켓:D</p>
+      <h1><span class="no">4.2</span>매장에서 찾은 알림 오류</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>알림을 누르면 3분까지 걸린다는 매장</h2>
+        <p class="slide-lead">코드를 보고 짐작한 원인은 있었지만, 확신할 수 없어 매장에 직접 가기로 했습니다.</p>
+        <figure><a href="/portfolio/push-in-store/45.webp"><img src="/portfolio/push-in-store/45.webp" width="1600" height="900" alt="4.2 매장에서 찾은 알림 오류 · 문제: 알림을 누르면 3분까지 걸린다는 매장" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>매장에서 들어온 제보</b></p>
+          <ul><li>사장폰, 직원폰, 공용폰 3개에 마켓디를 깔고 있는데, 알림이 와서 누르면 로딩이 심하면 한 3분까지도 걸린다고 합니다.</li></ul>
+          <div class="table"><table><thead><tr><th>사장폰</th><th>직원폰</th><th>공용폰</th></tr></thead><tbody><tr><td>알림은 각각 도착</td><td>알림은 각각 도착</td><td>알림은 각각 도착</td></tr></tbody></table></div>
+          <p><b>코드만 보고 세운 가설</b></p>
+          <ul><li><b>앱을 켤 때 업데이트 확인</b> 시간 제한이 없어, 와이파이가 느리면 끝날 때까지 첫 화면에서 대기</li><li><b>1시간 뒤 돌아오면 다시 확인</b> 주문이 뜸한 매장이라면 알림을 누를 때마다 걸릴 수 있는 조건</li><li><b>직접 가 보기로 한 이유</b> 매장 와이파이, 앱 버전, 로그인 상태는 사무실에서 재현할 수 없어서</li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>가서 보니 원인은 로딩이 아니라 계정</h2>
+        <p class="slide-lead">세 대 중 한 대가 소비자로 로그인된 채, 예전 판매자 계정의 알림을 받고 있었습니다.</p>
+        <figure><a href="/portfolio/push-in-store/46.webp"><img src="/portfolio/push-in-store/46.webp" width="1600" height="900" alt="4.2 매장에서 찾은 알림 오류 · 해결: 가서 보니 원인은 로딩이 아니라 계정" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>매장에서 확인한 것</b></p>
+          <div class="table"><table><thead><tr><th>판매자 로그인</th><th>판매자 로그인</th><th>소비자 로그인</th></tr></thead><tbody><tr><td>판매자 알림</td><td>판매자 알림</td><td>판매자 알림</td></tr><tr><td>정상</td><td>정상</td><td><b>수 분간 로딩</b></td></tr></tbody></table></div>
+          <ul><li><b>그 자리에서 먼저 해결</b> 판매자 계정으로 바꿔 드리고, 왜 그랬는지 설명한 뒤 앱에서 고칠 부분을 정리해 돌아옴</li></ul>
+          <p><b>돌아와서 고친 것</b></p>
+          <ul><li><b>기기 ID는 설치할 때 한 번만</b> 기기 정보가 바뀌면 같은 폰이 여러 대로 등록됐기 때문</li><li><b>알림은 지금 로그인한 계정으로</b> 백엔드와 기기 ID 규칙을 맞춰, 예전 계정 연결을 끊도록</li><li><b>화면이 준비된 뒤에 이동</b> 꺼진 앱을 알림으로 열면 이동이 사라졌기 때문</li><li><b>업데이트 확인은 단계마다 5초까지</b> 처음 세운 가설도 실제 위험이라 함께 정리</li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>지금 로그인한 계정의 알림만 오도록</h2>
+        <p class="slide-lead">코드로 세운 가설에는 없던 원인을, 매장에 가서야 찾았습니다.</p>
+        <figure><a href="/portfolio/push-in-store/47.webp"><img src="/portfolio/push-in-store/47.webp" width="1600" height="900" alt="4.2 매장에서 찾은 알림 오류 · 결과: 지금 로그인한 계정의 알림만 오도록" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="table"><table><thead><tr><th>상황</th><th>전</th><th>후</th><th>코드</th></tr></thead><tbody><tr><td>계정을 바꾼 폰</td><td>예전 계정의 알림도 도착</td><td><b>로그인한 계정의 알림만</b></td><td><code>getOrCreateDeviceId()</code></td></tr><tr><td>느린 와이파이</td><td>업데이트 확인이 끝날 때까지 대기</td><td><b>단계마다 5초가 지나면 바로 앱 화면으로</b></td><td><code>OTA_STEP_TIMEOUT_MS = 5000</code></td></tr><tr><td>꺼진 앱에서 알림</td><td>화면 이동이 사라짐</td><td><b>화면이 준비되면 이동</b></td><td><code>navigationRef?.isReady()</code></td></tr></tbody></table></div>
+          <ol><li>매장 제보</li><li>코드로 가설</li><li><b>매장 방문</b></li><li>원인 네 곳 수정</li><li>앱 2.6.0 배포</li></ol>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/php-rce/">← 4.1 패치 전에 먼저 막은 취약점</a><a href="/portfolio/supabase/">4.3 Supabase로 직접 다뤄 본 DB와 권한 →</a></nav>
+  </main>
+</body>
+</html>

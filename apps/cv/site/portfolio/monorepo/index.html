@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3 레포 네 개를 한곳에서 관리 | 오승민 포트폴리오</title>
+  <meta name="description" content="업무 자동화 · 마켓:D. 레포 네 개에 흩어진 환경변수·워크플로우·히스토리 — 마켓:D 팀이 네 레포를 오가며 고치는데, 설정도 배포도 기록도 레포마다 달랐습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/monorepo/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/monorepo/">
+  <meta property="og:title" content="2.3 레포 네 개를 한곳에서 관리 | 오승민 포트폴리오">
+  <meta property="og:description" content="업무 자동화 · 마켓:D. 레포 네 개에 흩어진 환경변수·워크플로우·히스토리 — 마켓:D 팀이 네 레포를 오가며 고치는데, 설정도 배포도 기록도 레포마다 달랐습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/monorepo/23.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/monorepo/#case",
+    "url": "https://mlnl.site/portfolio/monorepo/",
+    "headline": "2.3 레포 네 개를 한곳에서 관리",
+    "description": "업무 자동화 · 마켓:D. 레포 네 개에 흩어진 환경변수·워크플로우·히스토리 — 마켓:D 팀이 네 레포를 오가며 고치는데, 설정도 배포도 기록도 레포마다 달랐습니다.",
+    "image": "https://mlnl.site/portfolio/monorepo/23.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">02 업무 자동화 · 마켓:D</p>
+      <h1><span class="no">2.3</span>레포 네 개를 한곳에서 관리</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>레포 네 개에 흩어진 환경변수·워크플로우·히스토리</h2>
+        <p class="slide-lead">마켓:D 팀이 네 레포를 오가며 고치는데, 설정도 배포도 기록도 레포마다 달랐습니다.</p>
+        <figure><a href="/portfolio/monorepo/23.webp"><img src="/portfolio/monorepo/23.webp" width="1600" height="900" alt="2.3 레포 네 개를 한곳에서 관리 · 문제: 레포 네 개에 흩어진 환경변수·워크플로우·히스토리" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="table"><table><thead><tr><th></th><th>소비자 웹뷰 (DongGeunMarketWeb)</th><th>소비자 앱 (DongGeunMarketApp)</th><th>관리자 (DongGeunMarketAdmin)</th><th>사전가입 (DongGeunMarket-Pre-SignUP)</th></tr></thead><tbody><tr><td>환경변수</td><td><b>시크릿 14개</b> VITE_REACT_APP_API_URL</td><td><b>시크릿 10개</b> EXPO_PUBLIC_API_URL</td><td><b>시크릿 9개</b> VITE_REACT_APP_API_URL</td><td><b>시크릿 없음</b> API 주소를 코드에 직접 작성</td></tr><tr><td>워크플로우</td><td><b>yml 3개</b> 빌드만 검사</td><td><b>yml 4개</b> 타입, 린트 검사</td><td><b>yml 4개</b> 빌드 검사, AI 리뷰</td><td><b>yml 없음</b> 자동 검사, 배포 없음</td></tr></tbody></table></div>
+          <p><b>히스토리</b></p>
+          <div class="table"><table><thead><tr><th>레포</th><th>이전 PR</th><th>같은 작업</th><th>다음 PR</th></tr></thead><tbody><tr><td>소비자 웹뷰</td><td>#1103 앱 송신 데이터 추가</td><td><b>#1104 본인인증 결과화면</b></td><td>#1105 웹뷰 차단 모달</td></tr><tr><td>소비자 앱</td><td>#496 중복 스키마 제거</td><td><b>#497 본인인증 결과화면</b></td><td>#498 모달 임시 구현</td></tr></tbody></table></div>
+          <ul><li><b>같은 작업인데 PR은 둘</b> 레포마다 다른 기록 사이에 섞임</li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>앱은 따로 배포하고 관리는 한 레포에서</h2>
+        <p class="slide-lead">관리할 곳을 하나로 줄이기 위해, 동료와 함께 제안하고 만든 구조입니다.</p>
+        <figure><a href="/portfolio/monorepo/24.webp"><img src="/portfolio/monorepo/24.webp" width="1600" height="900" alt="2.3 레포 네 개를 한곳에서 관리 · 해결: 앱은 따로 배포하고 관리는 한 레포에서" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p>(화면: Workflows 목록 — Admin / Deploy, AI Code Review, CEO / Deploy, ESLint Convention Review, Landing / Deploy, Mobile Dev Merge Actions, Mobile Main Merge Actions, PR Check, Security Risk Assessment, Slack PR Opened Notification, Web Apps Changelog, Webview / Deploy)</p>
+          <ul><li><b>환경변수 — 같은 값은 이름 하나로 통일</b><ul><li><code>VITE_REACT_APP_API_DEV_URL</code> → <code>VITE_API_URL_DEV</code></li><li>웹뷰와 관리자 배포가 같은 시크릿을 사용</li></ul></li></ul>
+          <div class="code"><div class="code-head"><span></span><span class="lang">YAML</span></div><pre><code><span class="hljs-comment"># deploy-webview.yml</span>
+<span class="hljs-attr">VITE_API_URL_DEV:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.VITE_API_URL_DEV</span> <span class="hljs-string">}}</span>
+
+<span class="hljs-comment"># deploy-admin.yml</span>
+<span class="hljs-attr">VITE_API_URL_DEV:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.VITE_API_URL_DEV</span> <span class="hljs-string">}}</span></code></pre></div>
+          <ul><li><b>워크플로우 — 바뀐 앱만 골라 검사하고 배포</b><ul><li><code>apps/admin/**</code> → <code>deploy-admin</code></li><li>안 바뀐 웹뷰와 랜딩은 검사를 건너뜀</li></ul></li></ul>
+          <p>(화면: 체크 결과 — Check / admin ✓, Check / webview 건너뜀, Check / landing 건너뜀, Check / mobile ✓)</p>
+          <ul><li><b>히스토리 — 머지하면 변경 기록까지 자동으로</b><ul><li>PR 제목과 라벨 → <code>apps/admin/CHANGELOG.md</code></li><li>앱은 release-history.json에 OTA 이력</li></ul></li></ul>
+          <p>(화면: Web Apps Changelog, on: pull_request — update-changelog ✓)</p>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>PR 하나에 앱과 관리자, 기록은 5분 안에 자동으로</h2>
+        <p class="slide-lead">채팅 이미지를 서명 URL로 바꾼 실제 PR입니다. 예전이라면 레포 두 개에서 따로 했을 작업입니다.</p>
+        <figure><a href="/portfolio/monorepo/25.webp"><img src="/portfolio/monorepo/25.webp" width="1600" height="900" alt="2.3 레포 네 개를 한곳에서 관리 · 결과: PR 하나에 앱과 관리자, 기록은 5분 안에 자동으로" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <ol><li>14:10:57 <b>PR #262 머지</b> — 소비자 앱 13개, 관리자 4개 파일을 함께 수정</li><li>14:15:29 <b>앱 업데이트 이력 저장</b> — OTA 배포가 끝나면 release-history.json에 기록</li><li>14:15:50 <b>관리자 변경 기록 추가</b> — 같은 PR 제목으로 CHANGELOG.md에 한 줄</li></ol>
+          <p>(화면: GitHub PR &quot;[feature] [소비자 앱] 사용자 동근 채팅 presignedURL 도입 #262&quot;, Merged, 3 commits into main from hotfix/common/donggeun-presigned-url/mlnls, on Oct 19, Conversation 0 · Commits 3 · Checks 10 · Files changed 17)</p>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Bash</span></div><pre><code>$ git <span class="hljs-built_in">log</span> -2 --<span class="hljs-built_in">date</span>=format-local:%T --format=<span class="hljs-string">&#x27;%h %ad %s&#x27;</span>
+d5309e62 14:15:50 docs: update web changelog [skip ci]
+81272b46 14:15:29 ota: update release <span class="hljs-built_in">history</span> [skip ci]</code></pre></div>
+          <div class="table"><table><thead><tr><th>항목</th><th>전</th><th>후</th></tr></thead><tbody><tr><td>환경변수 관리</td><td>레포 4곳</td><td><b>1곳</b></td></tr><tr><td>워크플로우 관리</td><td>레포 4곳</td><td><b>1곳</b></td></tr><tr><td>변경 기록이 남는 앱</td><td>1개</td><td><b>4개</b></td></tr></tbody></table></div>
+          <ul><li><b>47건</b> 앱 2개 이상 함께 고친 PR — 219건 중</li></ul>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/bc-cli/">← 2.2 어느 프로젝트든 같은 구조로</a><a href="/portfolio/ota/">2.4 앱 스토어 심사 없이 내보내는 수정 →</a></nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.2 어느 프로젝트든 같은 구조로 | 오승민 포트폴리오</title>
+  <meta name="description" content="업무 자동화 · 벽촌 사내. 같은 전화번호인데 프로젝트마다 다른 결과 — 프로젝트가 생길 때마다 같은 함수를 새로 만들어, 동작도 규칙도 조금씩 달라졌습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/bc-cli/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/bc-cli/">
+  <meta property="og:title" content="2.2 어느 프로젝트든 같은 구조로 | 오승민 포트폴리오">
+  <meta property="og:description" content="업무 자동화 · 벽촌 사내. 같은 전화번호인데 프로젝트마다 다른 결과 — 프로젝트가 생길 때마다 같은 함수를 새로 만들어, 동작도 규칙도 조금씩 달라졌습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/bc-cli/20.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/bc-cli/#case",
+    "url": "https://mlnl.site/portfolio/bc-cli/",
+    "headline": "2.2 어느 프로젝트든 같은 구조로",
+    "description": "업무 자동화 · 벽촌 사내. 같은 전화번호인데 프로젝트마다 다른 결과 — 프로젝트가 생길 때마다 같은 함수를 새로 만들어, 동작도 규칙도 조금씩 달라졌습니다.",
+    "image": "https://mlnl.site/portfolio/bc-cli/20.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">02 업무 자동화 · 벽촌 사내</p>
+      <h1><span class="no">2.2</span>어느 프로젝트든 같은 구조로</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>같은 전화번호인데 프로젝트마다 다른 결과</h2>
+        <p class="slide-lead">프로젝트가 생길 때마다 같은 함수를 새로 만들어, 동작도 규칙도 조금씩 달라졌습니다.</p>
+        <figure><a href="/portfolio/bc-cli/20.webp"><img src="/portfolio/bc-cli/20.webp" width="1600" height="900" alt="2.2 어느 프로젝트든 같은 구조로 · 문제: 같은 전화번호인데 프로젝트마다 다른 결과" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="code"><div class="code-head"><span></span><span class="lang">TypeScript</span></div><pre><code><span class="hljs-title function_">formatPhoneNumber</span>(<span class="hljs-string">&#x27;0212345678&#x27;</span>)</code></pre></div>
+          <p>서울 번호 입력</p>
+          <div class="table"><table><thead><tr><th>프로젝트</th><th>파일</th><th>결과</th><th>출력</th></tr></thead><tbody><tr><td>마켓:D 관리자</td><td>lib/utils/format.ts</td><td>✓</td><td>02-1234-5678</td></tr><tr><td>마켓:D 웹뷰</td><td>lib/utils/common.ts</td><td>✗</td><td>0212345678</td></tr><tr><td>마켓:D 앱</td><td>lib/utils/auth.ts</td><td>✗</td><td>021-2345-678</td></tr><tr><td>법조인대관</td><td>lib/util.ts</td><td>✗</td><td>021-234-5678</td></tr><tr><td>로백스</td><td>utils/admin.ts</td><td>✗</td><td>021-2345-678</td></tr></tbody></table></div>
+          <ul><li><b>함수</b> 같은 기능을 프로젝트마다 다시 작성</li><li><b>컨벤션</b> 폴더 구조도 API 호출도 제각각</li><li><b>초기 세팅</b> 프로젝트마다 처음부터 다시 설정</li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>공통 모듈은 함께 만들고 규칙은 bc CLI에 담아서</h2>
+        <p class="slide-lead">팀이 함께 정한 규칙을, 문서 대신 명령어로 실행하게 했습니다.</p>
+        <figure><a href="/portfolio/bc-cli/21.webp"><img src="/portfolio/bc-cli/21.webp" width="1600" height="900" alt="2.2 어느 프로젝트든 같은 구조로 · 해결: 공통 모듈은 함께 만들고 규칙은 bc CLI에 담아서" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Bash</span></div><pre><code>$ bc init
+? 무엇을 생성할까요?
+  단일 프로젝트  (React 또는 Next 하나)
+❯ 모노레포  (pnpm + Turborepo, 앱 하나로 시작)
+? 모노레포(루트 폴더) 이름: my-project
+? 처음 만들 앱 이름 (apps/ 아래에 생성): portal
+? 이 앱의 프레임워크는? Next.js
+  모노레포 <span class="hljs-string">&#x27;my-project&#x27;</span> 생성 중...
+  pnpm install 중...
+✓ 모노레포 <span class="hljs-string">&#x27;my-project&#x27;</span> 가 생성되었습니다!
+  앱을 더 추가하려면 루트에서:  bc add
+$</code></pre></div>
+          <div class="table"><table><thead><tr><th>명령</th><th>하는 일</th></tr></thead><tbody><tr><td><code>bc init</code></td><td>새 프로젝트 생성</td></tr><tr><td><code>bc add</code></td><td>모노레포에 앱 추가</td></tr><tr><td><code>bc adopt</code></td><td>기존 프로젝트에 적용</td></tr></tbody></table></div>
+          <ul><li><b>공통 모듈 제작에 참여</b> 유틸 함수 · hooks를 만들고, 코드 리뷰로 컨벤션에 기여, bc CLI가 참조하도록 연결</li></ul>
+          <p><b>useDebounce</b></p>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Bash</span></div><pre><code>&gt; npm i @byuckchon-frontend/hooks</code></pre></div>
+          <ul><li><b>AI도 같은 규칙으로</b> AI에게 코드를 맡겨도 사내 패키지와 컨벤션부터 확인하고 시작</li></ul>
+          <div class="code"><div class="code-head"><span class="file">AGENTS.md</span><span class="lang">Markdown</span></div><pre><code><span class="hljs-section">## 사내 패키지를 먼저 쓴다</span>
+
+직접 구현하기 전에 이미 있는지
+반드시 먼저 확인하세요.</code></pre></div>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>명령 한 번이면 모두 같은 구조로 시작</h2>
+        <p class="slide-lead">여러 프로젝트를 동시에 맡아도, 한 사람이 짠 것처럼 이어집니다.</p>
+        <figure><a href="/portfolio/bc-cli/22.webp"><img src="/portfolio/bc-cli/22.webp" width="1600" height="900" alt="2.2 어느 프로젝트든 같은 구조로 · 결과: 명령 한 번이면 모두 같은 구조로 시작" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p>bc init 결과</p>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Text</span></div><pre><code>my-project
+├ .github/workflows
+├ apps/portal
+├ packages/config-eslint
+├ packages/config-typescript
+├ tools/review.config.mjs
+├ AGENTS.md
+├ eslint.config.mjs
+├ prettier.config.mjs
+├ pnpm-workspace.yaml
+└ turbo.json</code></pre></div>
+          <p><b>다시 확인</b> 함께 만든 공통 모듈로 모두 같은 결과</p>
+          <ol><li><code>FormatData().formatPhoneNumber('0212345678')</code></li><li>02-1234-5678</li></ol>
+          <ul><li><b>38초</b> 새 모노레포 하나 만드는 시간 — Next.js 앱과 패키지 설치까지 실측</li><li><b>7개</b> 같은 AGENTS.md로 시작한 프로젝트 — 직접 세팅한 프로젝트 기준</li><li><b>15개</b> 공통 모듈을 쓰는 레포 — 코드에서 실제로 불러오는 곳만</li><li><b>22개</b> 홈페이지 사용법 문서 — hooks · core · utils</li></ul>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/jira-ticket-flow/">← 2.1 티켓 하나로 이어지는 업무</a><a href="/portfolio/monorepo/">2.3 레포 네 개를 한곳에서 관리 →</a></nav>
+  </main>
+</body>
+</html>

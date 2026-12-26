@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 진짜 사용자 IP를 백엔드까지 | 오승민 포트폴리오</title>
+  <meta name="description" content="프론트엔드 · 제주이어드림. 해외 IP 차단에 정상 사용자까지 막힘 — Next.js 서버가 대신 API를 호출하다 보니, 백엔드에는 모든 요청이 한 IP로 보였습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/real-user-ip/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/real-user-ip/">
+  <meta property="og:title" content="1.4 진짜 사용자 IP를 백엔드까지 | 오승민 포트폴리오">
+  <meta property="og:description" content="프론트엔드 · 제주이어드림. 해외 IP 차단에 정상 사용자까지 막힘 — Next.js 서버가 대신 API를 호출하다 보니, 백엔드에는 모든 요청이 한 IP로 보였습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/real-user-ip/13.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/real-user-ip/#case",
+    "url": "https://mlnl.site/portfolio/real-user-ip/",
+    "headline": "1.4 진짜 사용자 IP를 백엔드까지",
+    "description": "프론트엔드 · 제주이어드림. 해외 IP 차단에 정상 사용자까지 막힘 — Next.js 서버가 대신 API를 호출하다 보니, 백엔드에는 모든 요청이 한 IP로 보였습니다.",
+    "image": "https://mlnl.site/portfolio/real-user-ip/13.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">01 프론트엔드 · 제주이어드림</p>
+      <h1><span class="no">1.4</span>진짜 사용자 IP를 백엔드까지</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>해외 IP 차단에 정상 사용자까지 막힘</h2>
+        <p class="slide-lead">Next.js 서버가 대신 API를 호출하다 보니, 백엔드에는 모든 요청이 한 IP로 보였습니다.</p>
+        <figure><a href="/portfolio/real-user-ip/13.webp"><img src="/portfolio/real-user-ip/13.webp" width="1600" height="900" alt="1.4 진짜 사용자 IP를 백엔드까지 · 문제: 해외 IP 차단에 정상 사용자까지 막힘" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <ol><li><b>사용자 A · 사용자 B · 사용자 C</b> — 각자 다른 IP</li><li><b>Next.js 서버</b> — SSR · 대신 API 호출</li><li><b>백엔드</b> (화살표: IP = Next 서버) — 접속 기록에 남은 IP<ul><li>사용자 A: Next 서버 IP</li><li>사용자 B: Next 서버 IP</li><li>사용자 C: Next 서버 IP</li><li><b>해외 IP 차단에 모두 함께 걸림</b></li></ul></li></ol>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>서버에서 API를 부를 때 사용자 IP를 그대로 전달</h2>
+        <p class="slide-lead">모든 API 호출이 지나가는 공통 HTTP 모듈 한 곳에서 사용자 IP를 이어 붙였습니다.</p>
+        <figure><a href="/portfolio/real-user-ip/14.webp"><img src="/portfolio/real-user-ip/14.webp" width="1600" height="900" alt="1.4 진짜 사용자 IP를 백엔드까지 · 해결: 서버에서 API를 부를 때 사용자 IP를 그대로 전달" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <ol><li><b>사용자</b> 203.0.113.7</li><li><b>로드밸런서</b> XFF 헤더 추가 (화살표: XFF)</li><li><b>Next.js 서버</b> — <b>httpBase.ts · 공통 HTTP</b> 모든 API 호출이 여기를 지남<ul><li>① <b>요청 헤더에서 읽기</b> next/headers의 x-forwarded-for</li><li>② <b>백엔드 호출에 붙이기</b> X-Forwarded-For 그대로 전달</li><li>③ <b>호출마다 조정</b> customForwardedFor · skipForwardedFor</li></ul></li><li><b>백엔드</b> (화살표: XFF)</li></ol>
+          <div class="code"><div class="code-head"><span class="file">lib/api/http/httpBase.ts</span><span class="lang">TypeScript</span></div><pre><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> httpBase = <span class="hljs-keyword">async</span> &lt;T&gt;<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">url</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">options</span>: <span class="hljs-title class_">ApiRequestInit</span> = {}</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> { <span class="hljs-attr">xForwardedFor</span>: customForwardedFor, skipForwardedFor, ...fetchOptions } = options;
+  <span class="hljs-keyword">let</span> forwardedIps = customForwardedFor;
+
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> <span class="hljs-variable language_">window</span> === <span class="hljs-string">&quot;undefined&quot;</span> &amp;&amp; !skipForwardedFor) {
+    <span class="hljs-keyword">const</span> { headers } = <span class="hljs-keyword">await</span> <span class="hljs-keyword">import</span>(<span class="hljs-string">&quot;next/headers&quot;</span>);
+    <span class="hljs-keyword">const</span> serverHeaders = <span class="hljs-keyword">await</span> <span class="hljs-title function_">headers</span>();
+    forwardedIps = forwardedIps || serverHeaders.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;x-forwarded-for&quot;</span>) || <span class="hljs-literal">undefined</span>;
+  }
+
+  res = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(requestUrl, {
+    ...fetchOptions,
+    <span class="hljs-attr">headers</span>: {
+      <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;application/json&quot;</span>,
+      ...(forwardedIps ? { <span class="hljs-string">&quot;X-Forwarded-For&quot;</span>: forwardedIps } : {}),
+    },
+  });</code></pre></div>
+          <ul><li>① <code>forwardedIps = forwardedIps || serverHeaders.get(&quot;x-forwarded-for&quot;) || undefined;</code></li><li>② <code>...(forwardedIps ? { &quot;X-Forwarded-For&quot;: forwardedIps } : {}),</code></li><li>③ <code>const { xForwardedFor: customForwardedFor, skipForwardedFor, ...fetchOptions } = options;</code></li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>백엔드 로그에 실제 사용자 IP</h2>
+        <p class="slide-lead">로드밸런서를 거친 요청을 재현해 보니, 백엔드 로그에 실제 사용자 IP가 함께 찍힙니다.</p>
+        <figure><a href="/portfolio/real-user-ip/15.webp"><img src="/portfolio/real-user-ip/15.webp" width="1600" height="900" alt="1.4 진짜 사용자 IP를 백엔드까지 · 결과: 백엔드 로그에 실제 사용자 IP" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="code"><div class="code-head"><span class="file">백엔드가 받은 IP 확인</span><span class="lang">Bash</span></div><pre><code><span class="hljs-comment"># 사용자(203.0.113.7)가 로드밸런서를 거쳐 공지사항을 열면</span>
+$ curl -s -o /dev/null \
+    -H <span class="hljs-string">&quot;X-Forwarded-For: 203.0.113.7&quot;</span> \
+    localhost:3100/allyeodeulim/notice
+
+<span class="hljs-comment"># 백엔드 API 서버 접근 로그</span>
+$ <span class="hljs-built_in">tail</span> -n 3 access.log
+GET /announcement 접속IP=127.0.0.1 X-Forwarded-For=203.0.113.7</code></pre></div>
+          <ul><li><b>접속IP = 127.0.0.1</b> 직접 접속한 Next 서버 IP</li><li><b>X-Forwarded-For = 203.0.113.7</b> 로그에 함께 남은 사용자 IP</li></ul>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/lighthouse-72-99/">← 1.3 72점이던 첫 화면 성능을 99점으로</a><a href="/portfolio/jira-ticket-flow/">2.1 티켓 하나로 이어지는 업무 →</a></nav>
+  </main>
+</body>
+</html>

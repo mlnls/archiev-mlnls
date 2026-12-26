@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 데이터마다 다른 갱신 주기 | 오승민 포트폴리오</title>
+  <meta name="description" content="프론트엔드 · 제주이어드림. 신청이 몰리는 시간, 메인까지 매번 새로 요청 — 청년 상담을 신청하는 제주이어드림은, 메인 화면을 열 때마다 백엔드를 새로 불렀습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/cache-by-data/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/cache-by-data/">
+  <meta property="og:title" content="1.1 데이터마다 다른 갱신 주기 | 오승민 포트폴리오">
+  <meta property="og:description" content="프론트엔드 · 제주이어드림. 신청이 몰리는 시간, 메인까지 매번 새로 요청 — 청년 상담을 신청하는 제주이어드림은, 메인 화면을 열 때마다 백엔드를 새로 불렀습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/cache-by-data/04.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/cache-by-data/#case",
+    "url": "https://mlnl.site/portfolio/cache-by-data/",
+    "headline": "1.1 데이터마다 다른 갱신 주기",
+    "description": "프론트엔드 · 제주이어드림. 신청이 몰리는 시간, 메인까지 매번 새로 요청 — 청년 상담을 신청하는 제주이어드림은, 메인 화면을 열 때마다 백엔드를 새로 불렀습니다.",
+    "image": "https://mlnl.site/portfolio/cache-by-data/04.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">01 프론트엔드 · 제주이어드림</p>
+      <h1><span class="no">1.1</span>데이터마다 다른 갱신 주기</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>신청이 몰리는 시간, 메인까지 매번 새로 요청</h2>
+        <p class="slide-lead">청년 상담을 신청하는 제주이어드림은, 메인 화면을 열 때마다 백엔드를 새로 불렀습니다.</p>
+        <figure><a href="/portfolio/cache-by-data/04.webp"><img src="/portfolio/cache-by-data/04.webp" width="1600" height="900" alt="1.1 데이터마다 다른 갱신 주기 · 문제: 신청이 몰리는 시간, 메인까지 매번 새로 요청" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>시간대별 API 요청 수</b> (2025년 10월 22일 · 리뉴얼 전)</p>
+          <ul><li>13시: <b>12,475</b></li><li>14시: 5,124</li><li>15시: 2,545</li><li>16시: 4,328</li></ul>
+          <ul><li><b>220명</b> 실제 방문자</li><li><b>약 13,200건</b> 페이지 접속</li><li><b>약 60번</b> 한 사람이 연 화면</li></ul>
+          <div class="table"><table><thead><tr><th>화면</th><th>내용이 바뀌는 때</th><th>매번 새로 요청</th></tr></thead><tbody><tr><td>메인</td><td>가끔</td><td>필요 없음</td></tr><tr><td>상담 소개</td><td>거의 안 바뀜</td><td>필요 없음</td></tr><tr><td>상담 신청</td><td>신청할 때마다</td><td>꼭 필요</td></tr></tbody></table></div>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>바뀌는 속도에 맞춰 페이지마다 다른 캐시</h2>
+        <p class="slide-lead">신청 화면은 늘 최신으로 두고, 사람이 몰리는 메인은 캐시로 응답하게 했습니다.</p>
+        <figure><a href="/portfolio/cache-by-data/05.webp"><img src="/portfolio/cache-by-data/05.webp" width="1600" height="900" alt="1.1 데이터마다 다른 갱신 주기 · 해결: 바뀌는 속도에 맞춰 페이지마다 다른 캐시" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="table"><table><thead><tr><th>화면과 데이터</th><th>갱신 방식</th></tr></thead><tbody><tr><td><b>메인</b> 공지 · 배너 · 뉴스 · 정책</td><td><b>5분마다 갱신</b> (1) 그 사이에는 캐시로 응답</td></tr><tr><td><b>메인 팝업</b> 관리자가 등록하는 안내</td><td><b>바뀔 때만 갱신</b> (2) 웹훅으로 캐시를 비움</td></tr><tr><td><b>상담 소개</b> 대상 · 시간 · 장소 안내</td><td><b>API 호출 없음</b> 내용을 화면에 담아 둠</td></tr><tr><td><b>상담 신청</b> 날짜별 예약 가능 여부</td><td><b>캐시하지 않음</b> 열 때마다 최신 값 확인</td></tr></tbody></table></div>
+          <div class="code"><div class="code-head"><span class="file">lib/api/services/main/home.ts</span><span class="lang">TypeScript</span></div><pre><code><span class="hljs-keyword">const</span> <span class="hljs-variable constant_">REVALIDATE_5_MIN</span> = <span class="hljs-number">300</span>;
+
+<span class="hljs-comment">// 메인 공지 · 배너 · 뉴스 · 정책 → 5분마다 새로</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">getMainAnnouncement</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> publicHttp.<span class="hljs-title function_">get</span>(<span class="hljs-variable constant_">ENDPOINTS</span>.<span class="hljs-property">MAIN</span>.<span class="hljs-title function_">announcemnet</span>(), {
+    <span class="hljs-attr">cache</span>: <span class="hljs-string">&quot;force-cache&quot;</span>,
+    <span class="hljs-attr">next</span>: { <span class="hljs-attr">revalidate</span>: <span class="hljs-variable constant_">REVALIDATE_5_MIN</span> },
+  });
+  <span class="hljs-keyword">return</span> { <span class="hljs-attr">data</span>: response.<span class="hljs-property">data</span> };
+};
+
+<span class="hljs-comment">// 팝업 → 관리자가 바꿀 때만 (웹훅)</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">getMainPopup</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> publicHttp.<span class="hljs-title function_">cachedGet</span>(<span class="hljs-variable constant_">ENDPOINTS</span>.<span class="hljs-property">MAIN</span>.<span class="hljs-title function_">popupList</span>(), {
+    <span class="hljs-attr">cache</span>: <span class="hljs-string">&quot;force-cache&quot;</span>,
+    <span class="hljs-attr">next</span>: { <span class="hljs-attr">tags</span>: [<span class="hljs-string">&quot;popup-list&quot;</span>] },
+  });
+  <span class="hljs-keyword">return</span> { <span class="hljs-attr">data</span>: response.<span class="hljs-property">data</span> };
+};
+
+<span class="hljs-comment">// app/webhooks/route.ts</span>
+<span class="hljs-title function_">revalidateTag</span>(<span class="hljs-string">&quot;popup-list&quot;</span>);</code></pre></div>
+          <ul><li>(1) <code>next: { revalidate: REVALIDATE_5_MIN },</code></li><li>(2) <code>next: { tags: [&quot;popup-list&quot;] },</code> · <code>revalidateTag(&quot;popup-list&quot;);</code></li></ul>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>같은 사람이 100번 열어도 백엔드 호출은 API마다 1번</h2>
+        <p class="slide-lead">신청하러 온 사람은 같은 화면을 여러 번 여니, 반복 방문은 캐시가 대신 응답합니다.</p>
+        <figure><a href="/portfolio/cache-by-data/06.webp"><img src="/portfolio/cache-by-data/06.webp" width="1600" height="900" alt="1.1 데이터마다 다른 갱신 주기 · 결과: 같은 사람이 100번 열어도 백엔드 호출은 API마다 1번" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p><b>메인을 100번 열었을 때 백엔드 호출 수</b></p>
+          <ul><li>캐시가 없다면: 500번</li><li>지금 (1): <b>5번</b> API 5개가 1번씩</li></ul>
+          <ul><li><b>팝업은 모두가 함께</b> 서로 다른 방문자 100명이 열어도 호출은 1번</li><li><b>바뀌면 바로 반영</b> (2) 관리자가 팝업을 바꾸면 그 캐시만 비우고 새로 받음</li></ul>
+          <div class="code"><div class="code-head"><span class="file">백엔드가 받은 요청 수 확인</span><span class="lang">Bash</span></div><pre><code>$ <span class="hljs-comment"># 메인 페이지에 100번 요청</span>
+$ <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> $(<span class="hljs-built_in">seq</span> 100); <span class="hljs-keyword">do</span> curl -s -o /dev/null -w <span class="hljs-string">&quot;%{http_code}\n&quot;</span> localhost:3100/; <span class="hljs-keyword">done</span> | <span class="hljs-built_in">sort</span> | <span class="hljs-built_in">uniq</span> -c
+    100 200
+
+$ <span class="hljs-comment"># 그동안 백엔드 API가 실제로 받은 요청 수</span>
+  /home/announcement       1번
+  /home/banner             1번
+  /home/youth-news         1번
+  /home/youth-policy       1번
+  /user/popup/list         1번
+
+$ <span class="hljs-comment"># 관리자가 팝업을 바꾸면 → 웹훅으로 그 태그만 비움</span>
+$ curl -s -X POST localhost:3100/webhooks -H <span class="hljs-string">&quot;x-webhook-secret: ****&quot;</span>
+{<span class="hljs-string">&quot;success&quot;</span>:<span class="hljs-literal">true</span>,<span class="hljs-string">&quot;revalidated&quot;</span>:<span class="hljs-literal">true</span>}
+
+$ <span class="hljs-comment"># 다시 10번 요청한 뒤</span>
+  /home/announcement       1번
+  /home/banner             1번
+  /home/youth-news         1번
+  /home/youth-policy       1번
+  /user/popup/list         2번</code></pre></div>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/">← 목차</a><a href="/portfolio/seo-first-html/">1.2 검색엔진이 읽을 수 있는 첫 화면 →</a></nav>
+  </main>
+</body>
+</html>

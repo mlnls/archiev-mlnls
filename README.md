@@ -2,7 +2,7 @@
 
 | 경로 | 주소 | 설명 |
 | --- | --- | --- |
-| `apps/cv` | [mlnl.54-116-117-190.sslip.io](https://mlnl.54-116-117-190.sslip.io) | 한 페이지 이력 (정적 HTML) |
+| `apps/cv` | [mlnl.54-116-117-190.sslip.io](https://mlnl.54-116-117-190.sslip.io) | 한 페이지 이력과 포트폴리오 사례 15개 (정적 HTML) |
 | `apps/blog` | [blog.mlnl.54-116-117-190.sslip.io](https://blog.mlnl.54-116-117-190.sslip.io) | 마크다운 블로그 (Next.js, JSON-LD 자동 생성) |
 | `apps/archive` | archiev.mlnl.54-116-117-190.sslip.io | 사진과 동영상 보관함 (혼자 쓰는 로그인) |
 | `apps/cs` | [cs.mlnl.cloud](https://cs.mlnl.cloud) | 컴퓨터 기초, 처음부터 끝까지 (26장짜리 책, 정적 HTML) |

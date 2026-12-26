@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 72점이던 첫 화면 성능을 99점으로 | 오승민 포트폴리오</title>
+  <meta name="description" content="프론트엔드 · 법조인대관. SSR을 켜 두고도 빈 화면부터 보내던 메인 — 법조인 검색 사이트 법조인대관은 빈 HTML을 보내고, JS가 모두 실행된 뒤에야 화면이 채워졌습니다.">
+  <link rel="canonical" href="https://mlnl.site/portfolio/lighthouse-72-99/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mlnl.site/portfolio/lighthouse-72-99/">
+  <meta property="og:title" content="1.3 72점이던 첫 화면 성능을 99점으로 | 오승민 포트폴리오">
+  <meta property="og:description" content="프론트엔드 · 법조인대관. SSR을 켜 두고도 빈 화면부터 보내던 메인 — 법조인 검색 사이트 법조인대관은 빈 HTML을 보내고, JS가 모두 실행된 뒤에야 화면이 채워졌습니다.">
+  <meta property="og:image" content="https://mlnl.site/portfolio/lighthouse-72-99/10.webp">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://mlnl.site/portfolio/lighthouse-72-99/#case",
+    "url": "https://mlnl.site/portfolio/lighthouse-72-99/",
+    "headline": "1.3 72점이던 첫 화면 성능을 99점으로",
+    "description": "프론트엔드 · 법조인대관. SSR을 켜 두고도 빈 화면부터 보내던 메인 — 법조인 검색 사이트 법조인대관은 빈 HTML을 보내고, JS가 모두 실행된 뒤에야 화면이 채워졌습니다.",
+    "image": "https://mlnl.site/portfolio/lighthouse-72-99/10.webp",
+    "inLanguage": "ko",
+    "author": {
+      "@id": "https://mlnl.site/#person"
+    },
+    "isPartOf": {
+      "@id": "https://mlnl.site/portfolio/#page"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="doc wide">
+    <nav class="back" aria-label="이동"><a href="/portfolio/">← 포트폴리오</a></nav>
+    <header>
+      <p class="kicker">01 프론트엔드 · 법조인대관</p>
+      <h1><span class="no">1.3</span>72점이던 첫 화면 성능을 99점으로</h1>
+    </header>
+    <article class="post">
+      <section class="slide" aria-labelledby="problem">
+        <h2 id="problem"><span class="tag">문제</span>SSR을 켜 두고도 빈 화면부터 보내던 메인</h2>
+        <p class="slide-lead">법조인 검색 사이트 법조인대관은 빈 HTML을 보내고, JS가 모두 실행된 뒤에야 화면이 채워졌습니다.</p>
+        <figure><a href="/portfolio/lighthouse-72-99/10.webp"><img src="/portfolio/lighthouse-72-99/10.webp" width="1600" height="900" alt="1.3 72점이던 첫 화면 성능을 99점으로 · 문제: SSR을 켜 두고도 빈 화면부터 보내던 메인" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <p>(화면: Lighthouse Performance 72, First Contentful Paint 1.8 s, Largest Contentful Paint 2.3 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0, Speed Index 4.7 s)</p>
+          <ol><li><b>페이지 요청</b></li><li><b>서버 렌더링</b> — &lt;Client&gt;가 전체를 감싸 null 반환 (<b>원인</b>)</li><li><b>빈 HTML 도착</b> — 첫 표시까지 1.8초</li><li><b>JS 다운로드 · 실행</b> — 끝나야 내용을 그리기 시작</li><li><b>화면 완성</b> — 다 채워지기까지 4.7초</li></ol>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="solution">
+        <h2 id="solution"><span class="tag">해결</span>원인을 하나 걷어낼 때마다 다시 측정</h2>
+        <p class="slide-lead">첫 원인을 고치자 글자는 빨리 떴지만 LCP가 남아, 다시 재서 폰트가 원인인 것을 찾았습니다.</p>
+        <figure><a href="/portfolio/lighthouse-72-99/11.webp"><img src="/portfolio/lighthouse-72-99/11.webp" width="1600" height="900" alt="1.3 72점이던 첫 화면 성능을 99점으로 · 해결: 원인을 하나 걷어낼 때마다 다시 측정" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <ol><li><b>서버가 내용까지 그리게</b> — 72점 → <b>86점</b><ul><li><b>원인</b> 페이지 전체를 &lt;Client&gt;로 감싸 서버가 빈 화면을 보냄</li><li><b>해결</b> 감싼 코드를 걷어내고, window 대신 useRouter로 주소 확인</li></ul></li></ol>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Diff</span></div><pre><code><span class="hljs-deletion">- &lt;Client&gt;</span>
+<span class="hljs-deletion">-   {getLayout(&lt;Component {...props} /&gt;)}</span>
+<span class="hljs-deletion">- &lt;/Client&gt;</span>
+<span class="hljs-addition">+ {getLayout(&lt;Component {...props} /&gt;)}</span></code></pre></div>
+          <ol start="2"><li><b>폰트가 글자를 막지 않게</b> — 86점 → <b>99점</b><ul><li><b>원인</b> 외부 서버에서 받는 폰트 1.6MB, 다 받을 때까지 글자가 늦음</li><li><b>해결</b> 먼저 받고(preload), 기다리는 동안 기본 글꼴로 표시, 1년 캐시</li></ul></li></ol>
+          <div class="code"><div class="code-head"><span></span><span class="lang">Diff</span></div><pre><code><span class="hljs-addition">+ &lt;link rel=&quot;preload&quot; as=&quot;font&quot; ... /&gt;</span>
+<span class="hljs-addition">+ font-display: swap;</span>
+<span class="hljs-addition">+ url(&#x27;/fonts/Pretendard-Bold.woff2&#x27;)</span>
+<span class="hljs-addition">+ Cache-Control: max-age=31536000</span></code></pre></div>
+        </details>
+      </section>
+      <section class="slide" aria-labelledby="result">
+        <h2 id="result"><span class="tag">결과</span>첫 화면 성능 72점에서 99점으로</h2>
+        <p class="slide-lead">첫 내용은 1.8초에서 0.4초, 가장 큰 요소는 2.3초에서 0.6초로 빨라졌습니다.</p>
+        <figure><a href="/portfolio/lighthouse-72-99/12.webp"><img src="/portfolio/lighthouse-72-99/12.webp" width="1600" height="900" alt="1.3 72점이던 첫 화면 성능을 99점으로 · 결과: 첫 화면 성능 72점에서 99점으로" loading="lazy" decoding="async"></a></figure>
+        <details>
+          <summary>슬라이드 내용을 글로 읽기</summary>
+          <div class="table"><table><thead><tr><th>측정 항목</th><th>이전</th><th>SSR 정상화</th><th>폰트 정리</th></tr></thead><tbody><tr><td>성능 점수 (Lighthouse)</td><td>72</td><td>86</td><td><b>99</b></td></tr><tr><td>첫 내용 표시 (FCP)</td><td>1.8초</td><td>0.4초</td><td><b>0.4초</b></td></tr><tr><td>가장 큰 요소 (LCP)</td><td>2.3초</td><td>2.6초</td><td><b>0.6초</b></td></tr><tr><td>화면이 채워지는 속도 (Speed Index)</td><td>4.7초</td><td>0.9초</td><td><b>1.0초</b></td></tr></tbody></table></div>
+          <ul><li>운영 사이트의 첫 HTML에도 본문이 들어 있음</li></ul>
+          <p>(화면: Lighthouse Performance 99, First Contentful Paint 0.4 s, Largest Contentful Paint 0.6 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0, Speed Index 1.0 s)</p>
+        </details>
+      </section>
+    </article>
+    <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/seo-first-html/">← 1.2 검색엔진이 읽을 수 있는 첫 화면</a><a href="/portfolio/real-user-ip/">1.4 진짜 사용자 IP를 백엔드까지 →</a></nav>
+  </main>
+</body>
+</html>
