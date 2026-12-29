@@ -12,8 +12,8 @@
   <meta property="og:title" content="오승민 | 프론트엔드 개발자">
   <meta property="og:description" content="프론트엔드로 시작해 배포 자동화 · 서버 운영 · 사내 CLI까지, 사람이 반복하던 일을 시스템으로 바꿔 온 개발자">
   <meta property="og:locale" content="ko_KR">
-  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/style.css">
@@ -42,23 +42,41 @@
 </head>
 <body>
   <main class="page">
-    <header class="intro">
-      <div>
-        <h1>오승민</h1>
-        <p class="role">Product Engineer · Frontend</p>
-        <nav class="links" aria-label="외부 링크">
-          <a href="/portfolio/">포트폴리오</a>
-          <a href="https://blog.mlnl.site">블로그</a>
-          <a href="https://github.com/mlnls" rel="me">GitHub</a>
+    <header class="hero">
+      <div class="hero-text">
+        <h1 class="name">오승민 <span>Product Engineer · Frontend</span></h1>
+        <p class="headline">사람이 반복하던 일을<br>시스템으로 바꾸는 개발자</p>
+        <p class="about">
+          Next.js · TypeScript로 B2B/B2G 웹과 앱을 만들어 온 <b>1년 6개월 차</b> 개발자입니다.
+          <b>프론트엔드 개발</b>로 시작해 <b>배포 자동화 · 서버 운영 · 사내 CLI</b>까지 맡아 왔습니다.
+        </p>
+        <nav class="cta" aria-label="외부 링크">
+          <a class="btn primary" href="/portfolio/">포트폴리오 보기</a>
+          <a class="btn" href="https://blog.mlnl.site">블로그</a>
+          <a class="btn" href="https://github.com/mlnls" rel="me">GitHub</a>
         </nav>
       </div>
       <img class="photo" src="/profile.jpg" width="162" height="208" alt="오승민 증명사진">
     </header>
 
-    <p class="about">
-      Next.js · TypeScript로 B2B/B2G 웹과 앱을 만들어 온 <b>1년 6개월 차</b> 개발자입니다.<br>
-      <b>프론트엔드 개발</b>로 시작해 <b>배포 자동화 · 서버 운영 · 사내 CLI</b>까지 맡으며, 사람이 반복하던 일을 시스템으로 바꿔 왔습니다.
-    </p>
+    <section class="numbers" aria-label="숫자로 보는 일">
+      <a class="stat" href="/portfolio/lighthouse-72-99/">
+        <span class="value">72 → 99</span>
+        <span class="label">Lighthouse 성능 점수<br>법조인대관 첫 화면</span>
+      </a>
+      <a class="stat" href="/portfolio/autoscaling/">
+        <span class="value">1 → 5대</span>
+        <span class="label">몰릴 때만 늘어나는 서버<br>제주이어드림</span>
+      </a>
+      <a class="stat" href="/portfolio/ga4-report/">
+        <span class="value">759만 건</span>
+        <span class="label">GA4로 집계한 행사 클릭<br>고객사 보고 자료</span>
+      </a>
+      <a class="stat" href="/portfolio/legacy-php/">
+        <span class="value">0건</span>
+        <span class="label">7,500건 부하에서 실패<br>수자원기술 배포 이전</span>
+      </a>
+    </section>
 
     <section aria-labelledby="work">
       <h2 id="work">경력</h2>
@@ -77,7 +95,7 @@
       <div class="body">
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/lawtimes.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/lawtimes.png" width="40" height="40" alt="">
             <p class="client">법률신문</p>
             <h4>법조인대관 · 법률신문</h4>
             <p class="date">2025.09 – 현재</p>
@@ -90,7 +108,7 @@
               <li>VPN 안 서버에 러너를 두어 <b>머지 한 번으로 배포</b>되는 파이프라인 구축</li>
               <li>GA4 유입 · 이용 현황을 정리해 고객사에 전달, 행사 클릭 <b>759만 건</b> 집계</li>
             </ul>
-            <p class="stack">Next.js · Emotion · GA4 · Docker · GitHub Actions(self-hosted) · AWS EC2</p>
+            <ul class="stack" aria-label="기술 스택"><li>Next.js</li><li>Emotion</li><li>GA4</li><li>Docker</li><li>GitHub Actions(self-hosted)</li><li>AWS EC2</li></ul>
             <ul class="cases" aria-label="포트폴리오 사례">
               <li><a href="/portfolio/lighthouse-72-99/"><span class="no">1.3</span>72점이던 첫 화면 성능을 99점으로</a></li>
               <li><a href="/portfolio/vpn-deploy/"><span class="no">3.1</span>VPN 서버에 머지 한 번으로 배포</a></li>
@@ -101,7 +119,7 @@
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/lawvax.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/lawvax.png" width="40" height="40" alt="">
             <p class="client">법무법인 로백스</p>
             <h4>로백스 홈페이지 리뉴얼</h4>
             <p class="date">2025.11 – 현재</p>
@@ -114,7 +132,7 @@
               <li>사이트맵 · 페이지별 메타 · <b>JSON-LD</b>로 검색엔진과 AI 검색(GEO) 대응</li>
               <li>메인 ISR · 상담 SSG · 소식 SSR로 나누고, <b>저장하면 캐시가 바로 갱신</b>되게</li>
             </ul>
-            <p class="stack">Next.js · React · Tailwind CSS · JSON-LD · Docker · Caddy · AWS Lightsail</p>
+            <ul class="stack" aria-label="기술 스택"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>JSON-LD</li><li>Docker</li><li>Caddy</li><li>AWS Lightsail</li></ul>
             <ul class="cases" aria-label="포트폴리오 사례">
               <li><a href="/portfolio/seo-first-html/"><span class="no">1.2</span>검색엔진이 읽을 수 있는 첫 화면</a></li>
             </ul>
@@ -123,7 +141,7 @@
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/byuckchon.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/byuckchon.png" width="40" height="40" alt="">
             <p class="client">(주)벽촌 사내</p>
             <h4>공통 패키지 · 업무 자동화</h4>
             <p class="date">2025.09 – 현재</p>
@@ -140,7 +158,7 @@
               <li>AI에게 코드를 맡겨도 사내 패키지 · 컨벤션부터 따르도록 <b>AGENTS.md</b> 작성</li>
               <li>PR 제목의 티켓 번호로 Jira를 연결해, <b>머지하면 티켓이 자동으로 완료</b></li>
             </ul>
-            <p class="stack">Node.js CLI · npm · pnpm · Turborepo · changesets · GitHub Actions · Jira</p>
+            <ul class="stack" aria-label="기술 스택"><li>Node.js CLI</li><li>npm</li><li>pnpm</li><li>Turborepo</li><li>changesets</li><li>GitHub Actions</li><li>Jira</li></ul>
             <ul class="cases" aria-label="포트폴리오 사례">
               <li><a href="/portfolio/jira-ticket-flow/"><span class="no">2.1</span>티켓 하나로 이어지는 업무</a></li>
               <li><a href="/portfolio/bc-cli/"><span class="no">2.2</span>어느 프로젝트든 같은 구조로</a></li>
@@ -150,7 +168,7 @@
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/marketd.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/marketd.png" width="40" height="40" alt="">
             <p class="client">동작구청</p>
             <h4>마켓:D 앱 · 관리자</h4>
             <p class="date">2025.10 – 현재</p>
@@ -166,7 +184,7 @@
               <li>앱 심사 없이 긴급 배포를 위해 <b>OTA</b> 도입</li>
               <li>매장에 직접 찾아가 원인을 확인하고, 다른 계정 알림이 오던 <b>FCM 기기 등록</b> 문제 수정</li>
             </ul>
-            <p class="stack">React Native(Expo) · EAS Update · React · Tailwind CSS · Turborepo · FCM</p>
+            <ul class="stack" aria-label="기술 스택"><li>React Native(Expo)</li><li>EAS Update</li><li>React</li><li>Tailwind CSS</li><li>Turborepo</li><li>FCM</li></ul>
             <ul class="cases" aria-label="포트폴리오 사례">
               <li><a href="/portfolio/monorepo/"><span class="no">2.3</span>레포 네 개를 한곳에서 관리</a></li>
               <li><a href="/portfolio/ota/"><span class="no">2.4</span>앱 스토어 심사 없이 내보내는 수정</a></li>
@@ -177,7 +195,7 @@
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/jeju.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/jeju.png" width="40" height="40" alt="">
             <p class="client">제주청년센터</p>
             <h4>제주이어드림</h4>
             <p class="date">2025.12 – 현재</p>
@@ -190,7 +208,7 @@
               <li>팀과 함께 화면마다 <b>갱신 주기를 나눈 캐시</b>를 두고, 메인 API 연동을 맡음</li>
               <li>서버가 대신 부르는 API에 사용자 IP를 전달해 <b>해외 IP 차단 오탐</b> 해결</li>
             </ul>
-            <p class="stack">Next.js · Tailwind CSS · Jenkins · AWS CloudFormation · ALB · Auto Scaling</p>
+            <ul class="stack" aria-label="기술 스택"><li>Next.js</li><li>Tailwind CSS</li><li>Jenkins</li><li>AWS CloudFormation</li><li>ALB</li><li>Auto Scaling</li></ul>
             <ul class="cases" aria-label="포트폴리오 사례">
               <li><a href="/portfolio/cache-by-data/"><span class="no">1.1</span>데이터마다 다른 갱신 주기</a></li>
               <li><a href="/portfolio/real-user-ip/"><span class="no">1.4</span>진짜 사용자 IP를 백엔드까지</a></li>
@@ -203,10 +221,10 @@
 
     <section aria-labelledby="other-projects">
       <h2 id="other-projects">그 외 참여 프로젝트</h2>
-      <div class="body">
+      <div class="body grid">
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/eoullim.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/eoullim.png" width="40" height="40" alt="">
             <p class="client">어울림</p>
             <h4>지역 커뮤니티 사용자 · 관리자</h4>
             <p class="date">2026.10 – 현재</p>
@@ -217,13 +235,13 @@
               <li>디자이너의 디자인 토큰을 <b>Figma MCP</b>로 변수에 일원화해 화면에 적용</li>
               <li>게시글 · 댓글 · 검색 · 신고 등 <b>콘텐츠 API 연동</b>과 관리자 통계 화면 제작</li>
             </ul>
-            <p class="stack">Next.js · React · Tailwind CSS · TanStack Query · TipTap · Turborepo · Figma MCP</p>
+            <ul class="stack" aria-label="기술 스택"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>TanStack Query</li><li>TipTap</li><li>Turborepo</li><li>Figma MCP</li></ul>
           </div>
         </article>
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/wareco.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/wareco.png" width="40" height="40" alt="">
             <p class="client">수자원기술</p>
             <h4>수자원기술 영문 홈페이지</h4>
             <p class="date">2026.08 – 현재</p>
@@ -235,7 +253,7 @@
               <li>팀이 다룰 수 있게 Docker · GitHub Actions로 옮겨 배포, <b>7,500건 부하에 실패 0건</b></li>
               <li>공식 패치 없는 <b>PHP 7.4 원격 코드 실행 취약점</b>을 백포트 패치로 먼저 차단</li>
             </ul>
-            <p class="stack">PHP 7.4 · MariaDB · Docker · Caddy · AWS Lightsail · GitHub Actions</p>
+            <ul class="stack" aria-label="기술 스택"><li>PHP 7.4</li><li>MariaDB</li><li>Docker</li><li>Caddy</li><li>AWS Lightsail</li><li>GitHub Actions</li></ul>
             <ul class="cases" aria-label="포트폴리오 사례">
               <li><a href="/portfolio/legacy-php/"><span class="no">3.3</span>레거시 사이트를 팀 컨벤션으로 마이그레이션</a></li>
               <li><a href="/portfolio/php-rce/"><span class="no">4.1</span>패치 전에 먼저 막은 취약점</a></li>
@@ -245,7 +263,7 @@
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/sogang.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/sogang.png" width="40" height="40" alt="">
             <p class="client">서강교육그룹</p>
             <h4>성취도 평가 대시보드 · 배치고사</h4>
             <p class="date">2025.06 – 2025.10</p>
@@ -256,13 +274,13 @@
               <li>성취도 평가 대시보드의 <b>성적 추이 · 문항별 정답률 차트</b>와 본사 · 클래스 관리 화면</li>
               <li>배치고사 응시 화면의 학당 IP 확인 · 리포트 출력 등 <b>QA 대응</b></li>
             </ul>
-            <p class="stack">React · Tailwind CSS · TanStack Query · Recharts · Chart.js</p>
+            <ul class="stack" aria-label="기술 스택"><li>React</li><li>Tailwind CSS</li><li>TanStack Query</li><li>Recharts</li><li>Chart.js</li></ul>
           </div>
         </article>
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/byuckchon.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/byuckchon.png" width="40" height="40" alt="">
             <p class="client">(주)벽촌</p>
             <h4>(주)벽촌 홈페이지</h4>
             <p class="date">2025.10 – 현재</p>
@@ -273,13 +291,13 @@
             <ul>
               <li>페이지별 메타데이터 · sitemap · <b>Search Console</b>로 SEO 정비, 반응형 · CI/CD 추가</li>
             </ul>
-            <p class="stack">React · Vite · Tailwind CSS · EmailJS</p>
+            <ul class="stack" aria-label="기술 스택"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>EmailJS</li></ul>
           </div>
         </article>
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/legislation.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/legislation.png" width="40" height="40" alt="">
             <p class="client">경인교육대학교</p>
             <h4>입법학센터 홈페이지</h4>
             <p class="date">2026.03</p>
@@ -290,13 +308,13 @@
             <ul>
               <li>논문 · 세미나 아카이브와 <b>AI 입법 분석 에이전트</b> · 태그 검색 API 연동</li>
             </ul>
-            <p class="stack">Next.js · Tailwind CSS · TanStack Query · Framer Motion</p>
+            <ul class="stack" aria-label="기술 스택"><li>Next.js</li><li>Tailwind CSS</li><li>TanStack Query</li><li>Framer Motion</li></ul>
           </div>
         </article>
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/enjoysoft.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/enjoysoft.png" width="40" height="40" alt="">
             <p class="client">엔조이소프트</p>
             <h4>엔조이소프트 홈페이지</h4>
             <p class="date">2026.01</p>
@@ -307,7 +325,7 @@
             <ul>
               <li>단계별 <b>견적 내기</b> 흐름과 필수 항목 검증, 도입사례 · 솔루션 페이지 반응형 제작</li>
             </ul>
-            <p class="stack">React · Tailwind CSS · TanStack Query</p>
+            <ul class="stack" aria-label="기술 스택"><li>React</li><li>Tailwind CSS</li><li>TanStack Query</li></ul>
           </div>
         </article>
       </div>
@@ -315,10 +333,10 @@
 
     <section aria-labelledby="side">
       <h2 id="side">사이드 프로젝트</h2>
-      <div class="body">
+      <div class="body grid">
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/readum.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/readum.png" width="40" height="40" alt="">
             <p class="client">디프만 18기 · 팀장 · 프론트엔드</p>
             <h4>Readum</h4>
             <p class="date">2026.03 – 2026.06</p>
@@ -330,13 +348,13 @@
               <li>50명 UT를 직접 제안 · 진행하고, 결과로 팀을 설득해 AI 역할을 <b>기록 도구</b>로 전환</li>
               <li>바뀐 방향으로 같은 참여자 재평가 <b>4.31 / 5</b>, 이후 초기 사용자 <b>100명 이상</b> 확보</li>
             </ul>
-            <p class="stack">Next.js · TypeScript · TanStack Query · Zustand · Zod · Tailwind CSS · Storybook</p>
+            <ul class="stack" aria-label="기술 스택"><li>Next.js</li><li>TypeScript</li><li>TanStack Query</li><li>Zustand</li><li>Zod</li><li>Tailwind CSS</li><li>Storybook</li></ul>
           </div>
         </article>
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/saa.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/saa.png" width="40" height="40" alt="">
             <p class="client">1인 풀스택 개발</p>
             <h4>AWS SAA 모의고사 플랫폼</h4>
             <p class="date">2026.09 – 2026.12</p>
@@ -348,7 +366,7 @@
               <li>PostgreSQL <b>테이블과 권한</b>을 직접 설계, 앱은 DB 함수만 호출</li>
               <li>PWA로 앱처럼 설치, <b>S3 + CloudFront</b>로 배포</li>
             </ul>
-            <p class="stack">Vanilla JS PWA · Supabase · PostgreSQL · AWS S3 · CloudFront</p>
+            <ul class="stack" aria-label="기술 스택"><li>Vanilla JS PWA</li><li>Supabase</li><li>PostgreSQL</li><li>AWS S3</li><li>CloudFront</li></ul>
             <ul class="cases" aria-label="포트폴리오 사례">
               <li><a href="/portfolio/supabase/"><span class="no">4.3</span>Supabase로 직접 다뤄 본 DB와 권한</a></li>
             </ul>
@@ -357,7 +375,7 @@
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/soong.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/soong.png" width="40" height="40" alt="">
             <p class="client">숭실대 축제 매칭 · 채팅 PWA</p>
             <h4>좋아하면 숭리는</h4>
             <p class="date">2025.08 – 2025.09</p>
@@ -369,13 +387,13 @@
               <li>연결이 끊겨도 채팅이 이어지도록 <b>WebSocket 재연결</b> 처리</li>
               <li>기획에 없던 <b>FCM 웹 푸시</b> 알림을 맡아 구현</li>
             </ul>
-            <p class="stack">React · Tailwind CSS · TypeScript · WebSocket · FCM · PWA · Vercel</p>
+            <ul class="stack" aria-label="기술 스택"><li>React</li><li>Tailwind CSS</li><li>TypeScript</li><li>WebSocket</li><li>FCM</li><li>PWA</li><li>Vercel</li></ul>
           </div>
         </article>
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/focussu.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/focussu.png" width="40" height="40" alt="">
             <p class="client">실시간 화상 스터디 · 집중도 분석</p>
             <h4>FocuSSU</h4>
             <p class="date">2025.03 – 2025.06</p>
@@ -388,13 +406,13 @@
               <li>MediaPipe 얼굴 인식으로 <b>집중도</b>를 재고 추이 그래프 · 잔디로 시각화</li>
               <li>집중도 분석 방법으로 <b>특허 출원</b>, 공동 발명자 (10-2025-0121359)</li>
             </ul>
-            <p class="stack">Next.js 15 · TypeScript · WebRTC · MediaPipe · Zustand · Recharts</p>
+            <ul class="stack" aria-label="기술 스택"><li>Next.js 15</li><li>TypeScript</li><li>WebRTC</li><li>MediaPipe</li><li>Zustand</li><li>Recharts</li></ul>
           </div>
         </article>
 
         <article class="proj">
           <div class="meta">
-            <img class="icon" src="/icons/fe-study.png" width="18" height="18" alt="">
+            <img class="icon" src="/icons/fe-study.png" width="40" height="40" alt="">
             <p class="client">스터디장 · 6인</p>
             <h4>FE 기술 발표 스터디</h4>
             <p class="date">2025.12 – 2026.05</p>
