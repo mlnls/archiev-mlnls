@@ -41,3 +41,6 @@ export function slugify(title: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }
+
+/** 목록의 읽는 시간(DB)과 같은 기준: 500자에 1분, 적어도 1분 */
+export const readingMinutes = (body: string) => Math.max(1, Math.round(body.length / 500));
