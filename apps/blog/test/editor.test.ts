@@ -1,5 +1,5 @@
 import { Editor } from "@tiptap/core";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { filterSlashItems, matchSlash } from "@/components/editor/slash";
 import { blockAtSelection, canTurnInto, deleteBlock, duplicateBlock, moveBlock, turnInto } from "@/lib/blockOps";
 import { cleanMarkdown, looksLikeMarkdown, normalizeLink, parseTags } from "@/lib/editor";
@@ -8,7 +8,14 @@ import { buildLlmsTxt, buildRss } from "@/lib/feeds";
 import { plainText, renderMarkdown } from "@/lib/markdown";
 import type { PostSummary } from "@/lib/types";
 
-const open = (markdown: string) => new Editor({ extensions: bodyExtensions(), content: markdown, contentType: "markdown" });
+// 만든 편집기는 테스트마다 정리합니다. 남겨 두면 ProseMirror 의 타이머가 테스트 환경이 내려간 뒤에 돌아 document 를 찾다 실패합니다
+const editors: Editor[] = [];
+afterEach(() => editors.splice(0).forEach((e) => e.destroy()));
+const open = (markdown: string) => {
+  const editor = new Editor({ extensions: bodyExtensions(), content: markdown, contentType: "markdown" });
+  editors.push(editor);
+  return editor;
+};
 const roundTrip = (markdown: string) => cleanMarkdown(open(markdown).getMarkdown());
 
 describe("markdown round trip", () => {

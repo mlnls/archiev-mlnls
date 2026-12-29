@@ -5,7 +5,7 @@ import { cache } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { Toc } from "@/components/Toc";
 import { fetchPost } from "@/lib/api";
-import { formatDate } from "@/lib/client";
+import { formatDate, readingMinutes } from "@/lib/client";
 import { postGraph } from "@/lib/jsonld";
 import { extractHeadings, firstImage, plainText, renderMarkdown } from "@/lib/markdown";
 import { AUTHOR, postPath, tagPath } from "@/lib/site";
@@ -61,15 +61,22 @@ export default async function PostPage({ params }: Props) {
           ) : null}
           <div className="post-wrap">
             <header className="post-head">
-              <div className="post-meta">
-                <span>{AUTHOR.name}</span>
-                <time dateTime={post.publishedAt ?? undefined}>{formatDate(post.publishedAt)}</time>
-                {edited ? <span>수정 <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time></span> : null}
-                {post.tags.map((t) => (
-                  <Link key={t} href={tagPath(t)}>{t}</Link>
-                ))}
-              </div>
+              {post.tags.length > 0 && (
+                <ul className="chips" aria-label="태그">
+                  {post.tags.map((t) => (
+                    <li key={t}>
+                      <Link href={tagPath(t)}>{t}</Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <h1>{post.title}</h1>
+              <div className="post-meta">
+                <span className="author">{AUTHOR.name}</span>
+                <time dateTime={post.publishedAt ?? undefined}>{formatDate(post.publishedAt)}</time>
+                <span>{readingMinutes(post.body)}분</span>
+                {edited ? <span>수정 <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time></span> : null}
+              </div>
             </header>
             <div className="post-layout">
               <div className="post-main">

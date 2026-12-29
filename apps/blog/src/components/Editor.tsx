@@ -1,12 +1,13 @@
 "use client";
 
 import type { Editor as TiptapEditor } from "@tiptap/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { BodyEditor, type EditorHeading } from "@/components/editor/BodyEditor";
 import { CoverImage, useCoverPicker } from "@/components/editor/CoverField";
 import { Toc } from "@/components/Toc";
-import { api, formatDate, slugify } from "@/lib/client";
+import { api, formatDate, readingMinutes, slugify } from "@/lib/client";
 import { parseTags } from "@/lib/editor";
 import { AUTHOR, postPath } from "@/lib/site";
 import type { Post } from "@/lib/types";
@@ -66,6 +67,8 @@ export function Editor({ post }: { post?: Post }) {
   const body = useRef<TiptapEditor | null>(null);
   const [headings, setHeadings] = useState<EditorHeading[]>([]);
   const titleBox = useRef<HTMLTextAreaElement>(null);
+  /** 글자를 치는 동안에는 위 막대와 목차를 흐리게 두고, 마우스를 움직이면 다시 보입니다 */
+  const [typing, setTyping] = useState(false);
 
   // 저장 중에 들어온 수정도 놓치지 않도록 최신 값과 상태를 ref로 들고 있습니다
   const latest = useRef({ draft, postId, slugTouched, published });
@@ -183,6 +186,9 @@ export function Editor({ post }: { post?: Post }) {
   }, []);
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (!e.metaKey && !e.ctrlKey && !e.altKey && (e.key.length === 1 || e.key === "Enter" || e.key === "Backspace" || e.key === "Process")) {
+      if ((e.target as HTMLElement).closest(".ProseMirror, .title-input")) setTyping(true);
+    }
     if ((e.metaKey || e.ctrlKey) && e.key === "s") {
       e.preventDefault();
       if (canSave) void persist(published, true);
@@ -222,6 +228,8 @@ export function Editor({ post }: { post?: Post }) {
     focusBody("end");
   };
 
+  const chars = draft.body.replace(/\s/g, "").length;
+
   const statusText = (() => {
     if (error) return <span className="error">{error}</span>;
     if (blocked) return "이미지 올리는 중";
@@ -232,13 +240,21 @@ export function Editor({ post }: { post?: Post }) {
     return postId ? "비공개 초안" : "곧 저장돼요";
   })();
 
+  const tone = error ? "error" : saveState === "saving" || blocked ? "busy" : saveState === "dirty" ? "dirty" : saveState === "saved" ? "ok" : "idle";
+
   return (
-    <main className="editor" onKeyDown={onKeyDown} onMouseDown={onBlankMouseDown}>
+    <main className="editor" data-typing={typing || undefined} onKeyDown={onKeyDown} onMouseDown={onBlankMouseDown} onMouseMove={() => typing && setTyping(false)}>
       <div className="editor-bar">
-        <span className="editor-status" role="status">
-          {statusText}
-        </span>
+        <div className="editor-left">
+          <Link href="/manage" className="editor-back" aria-label="글 목록으로">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </Link>
+          <span className="editor-status" role="status" data-tone={tone}>
+            {statusText}
+          </span>
+        </div>
         <div className="editor-actions">
+          <span className="editor-count" aria-label={`공백 빼고 ${chars}자`}>{chars.toLocaleString("ko-KR")}자</span>
           {published && (
             <button type="button" className="btn" disabled={!canSave} onClick={() => void save(false)}>
               비공개로 전환
@@ -253,22 +269,18 @@ export function Editor({ post }: { post?: Post }) {
       {draft.cover && <CoverImage value={draft.cover} uploading={cover.uploading} onPick={cover.pick} onRemove={() => update({ cover: "" })} />}
       <div className="post-wrap">
         <header className="post-head editor-head">
-          <div className="post-meta">
-            <span>{AUTHOR.name}</span>
-            <span>{publishedAt ? formatDate(publishedAt) : "공개 전"}</span>
-            {/* 입력칸에는 가운뎃점(::before)이 붙지 않아서 한 번 감쌉니다 */}
-            <span>
-              <input
-                className="tags-input"
-                aria-label="태그"
-                placeholder="태그를 쉼표로 구분해 쓰세요"
-                value={draft.tags}
-                onChange={(e) => update({ tags: e.target.value })}
-              />
-            </span>
+          <div className="editor-tags">
+            <span className="tag-hash" aria-hidden="true">#</span>
+            <input
+              className="tags-input"
+              aria-label="태그"
+              placeholder="태그 (쉼표로 구분)"
+              value={draft.tags}
+              onChange={(e) => update({ tags: e.target.value })}
+            />
             {!draft.cover && (
               <button type="button" className="meta-btn" disabled={cover.uploading} onClick={cover.pick}>
-                {cover.uploading ? "커버 올리는 중" : "커버 추가"}
+                {cover.uploading ? "썸네일 올리는 중" : "+ 썸네일"}
               </button>
             )}
           </div>
@@ -276,7 +288,7 @@ export function Editor({ post }: { post?: Post }) {
             ref={titleBox}
             className="title-input"
             aria-label="제목"
-            placeholder="제목 없음"
+            placeholder="제목"
             rows={1}
             value={draft.title}
             onChange={(e) => {
@@ -291,6 +303,11 @@ export function Editor({ post }: { post?: Post }) {
               }
             }}
           />
+          <div className="post-meta">
+            <span className="author">{AUTHOR.name}</span>
+            <span>{publishedAt ? formatDate(publishedAt) : "공개 전"}</span>
+            <span>{readingMinutes(draft.body)}분</span>
+          </div>
           {cover.fileInput}
         </header>
         <div className="post-layout editor-layout">

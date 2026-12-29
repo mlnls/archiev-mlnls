@@ -23,8 +23,12 @@ export default async function TagPage({ params }: Props) {
   if (!items.length) notFound();
   return (
     <main className="list-page">
-      {/* 어떤 주제인지는 주제 목록에서 강조된 항목이 알려 줍니다 */}
-      <h1 className="sr-only">{tag} 주제의 글</h1>
+      <header className="home-hero compact rise">
+        <p className="home-kicker">주제</p>
+        <h1>
+          {tag} <span className="count">{items.length}</span>
+        </h1>
+      </header>
       <TagRow tags={tags} current={tag} />
       <PostList posts={items} />
     </main>

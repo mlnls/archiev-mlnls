@@ -1,44 +1,84 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { formatShortDate } from "@/lib/client";
 import { postPath, tagPath } from "@/lib/site";
 import type { PostSummary } from "@/lib/types";
-import { Thumb } from "./Thumb";
+import { FirstPostLink } from "./FirstPostLink";
+import { Cover } from "./Cover";
 
-/** 글 한 줄: 제목, 요약, 날짜 · 읽는 시간 · 태그. 커버가 있으면 오른쪽에 작게 */
-function Row({ post, eager }: { post: PostSummary; eager: boolean }) {
+function Meta({ post }: { post: PostSummary }) {
   return (
-    <li>
-      <Link href={postPath(post.slug)} className="row">
-        <div className="row-text">
-          <h2>{post.title}</h2>
+    <div className="post-meta">
+      <time dateTime={post.publishedAt ?? undefined}>{formatShortDate(post.publishedAt)}</time>
+      <span>{post.readingMinutes}분</span>
+    </div>
+  );
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  if (!tags.length) return null;
+  return (
+    <ul className="chips" aria-label="태그">
+      {tags.map((t) => <li key={t}>{t}</li>)}
+    </ul>
+  );
+}
+
+/** 글 카드: 썸네일(없으면 주제 색 판), 태그, 제목, 요약, 날짜 · 읽는 시간 */
+function Card({ post, index }: { post: PostSummary; index: number }) {
+  return (
+    <li className="rise" style={{ "--i": index + 2 } as CSSProperties}>
+      <Link href={postPath(post.slug)} className="card">
+        <Cover post={post} eager={index < 4} />
+        <div className="card-text">
+          <Tags tags={post.tags} />
+          <h3>{post.title}</h3>
           {post.summary ? <p>{post.summary}</p> : null}
-          <div className="post-meta">
-            <time dateTime={post.publishedAt ?? undefined}>{formatShortDate(post.publishedAt)}</time>
-            <span>{post.readingMinutes}분</span>
-            {post.tags.length > 0 && <span>{post.tags.join(", ")}</span>}
-          </div>
+          <Meta post={post} />
         </div>
-        {post.coverImage ? <Thumb src={post.coverImage} eager={eager} /> : null}
       </Link>
     </li>
   );
 }
 
-export function PostList({ posts }: { posts: PostSummary[] }) {
-  if (!posts.length) return <p className="empty">아직 올린 글이 없어요.</p>;
+/** 홈 맨 위의 가장 최근 글: 큰 썸네일과 함께 */
+function Featured({ post }: { post: PostSummary }) {
   return (
-    <ol className="rows">
-      {posts.map((p, i) => <Row key={p.id} post={p} eager={i < 3} />)}
+    <Link href={postPath(post.slug)} className="featured rise" style={{ "--i": 1 } as CSSProperties}>
+      <Cover post={post} eager className="featured-cover" />
+      <div className="featured-text">
+        <p className="featured-kicker">새 글</p>
+        <h2>{post.title}</h2>
+        {post.summary ? <p className="featured-sum">{post.summary}</p> : null}
+        <Meta post={post} />
+      </div>
+    </Link>
+  );
+}
+
+export function PostList({ posts, featured = false }: { posts: PostSummary[]; featured?: boolean }) {
+  if (!posts.length) {
+    return (
+      <div className="empty">
+        <p className="empty-title">아직 올린 글이 없어요</p>
+        <p>렌더링, 성능, 배포를 겪으며 배운 것을 곧 정리해 올릴게요.</p>
+        <FirstPostLink />
+      </div>
+    );
+  }
+  if (featured) return <Featured post={posts[0]!} />;
+  return (
+    <ol className="cards">
+      {posts.map((p, i) => <Card key={p.id} post={p} index={i} />)}
     </ol>
   );
 }
 
-/** 넓은 화면에서는 글 화면의 목차 자리(오른쪽)에, 좁은 화면에서는 목록 위 한 줄로 놓입니다 */
+/** 주제를 알약 모양으로 한 줄에. 넘치면 옆으로 밀어서 봅니다 */
 export function TagRow({ tags, current }: { tags: { tag: string; n: number }[]; current?: string }) {
   if (!tags.length) return null;
   return (
     <nav className="topics" aria-label="주제별로 보기">
-      <p className="topics-title">주제</p>
       <ul>
         <li>
           <Link href="/" className="topic" aria-current={current ? undefined : "page"}>전체</Link>

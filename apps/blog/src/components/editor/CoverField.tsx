@@ -49,9 +49,9 @@ export function useCoverPicker({ onChange, onError, onUploadingChange }: PickerO
 export function CoverImage({ value, uploading, onPick, onRemove }: { value: string; uploading: boolean; onPick: () => void; onRemove: () => void }) {
   return (
     <div className="post-hero cover">
-      <img src={value} alt="커버 이미지" />
+      <img src={value} alt="썸네일 이미지" />
       <div className="cover-actions">
-        <button type="button" disabled={uploading} onClick={onPick}>{uploading ? "올리는 중" : "커버 변경"}</button>
+        <button type="button" disabled={uploading} onClick={onPick}>{uploading ? "올리는 중" : "썸네일 변경"}</button>
         <button type="button" disabled={uploading} onClick={onRemove}>제거</button>
       </div>
     </div>
