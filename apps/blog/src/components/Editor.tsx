@@ -280,7 +280,7 @@ export function Editor({ post }: { post?: Post }) {
             />
             {!draft.cover && (
               <button type="button" className="meta-btn" disabled={cover.uploading} onClick={cover.pick}>
-                {cover.uploading ? "커버 올리는 중" : "+ 커버"}
+                {cover.uploading ? "썸네일 올리는 중" : "+ 썸네일"}
               </button>
             )}
           </div>

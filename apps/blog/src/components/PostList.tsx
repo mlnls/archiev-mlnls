@@ -1,9 +1,10 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { formatShortDate } from "@/lib/client";
 import { postPath, tagPath } from "@/lib/site";
 import type { PostSummary } from "@/lib/types";
 import { FirstPostLink } from "./FirstPostLink";
-import { Thumb } from "./Thumb";
+import { Cover } from "./Cover";
 
 function Meta({ post }: { post: PostSummary }) {
   return (
@@ -23,34 +24,34 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
-/** 글 한 줄: 태그, 제목, 요약, 날짜 · 읽는 시간. 커버가 있으면 오른쪽에 */
-function Row({ post, eager }: { post: PostSummary; eager: boolean }) {
+/** 글 카드: 썸네일(없으면 주제 색 판), 태그, 제목, 요약, 날짜 · 읽는 시간 */
+function Card({ post, index }: { post: PostSummary; index: number }) {
   return (
-    <li>
-      <Link href={postPath(post.slug)} className="row">
-        <div className="row-text">
+    <li className="rise" style={{ "--i": index + 2 } as CSSProperties}>
+      <Link href={postPath(post.slug)} className="card">
+        <Cover post={post} eager={index < 4} />
+        <div className="card-text">
           <Tags tags={post.tags} />
-          <h2>{post.title}</h2>
+          <h3>{post.title}</h3>
           {post.summary ? <p>{post.summary}</p> : null}
           <Meta post={post} />
         </div>
-        {post.coverImage ? <Thumb src={post.coverImage} eager={eager} /> : null}
       </Link>
     </li>
   );
 }
 
-/** 홈 맨 위의 가장 최근 글. 커버가 없으면 글자만 크게 */
+/** 홈 맨 위의 가장 최근 글: 큰 썸네일과 함께 */
 function Featured({ post }: { post: PostSummary }) {
   return (
-    <Link href={postPath(post.slug)} className={post.coverImage ? "featured has-cover" : "featured"}>
+    <Link href={postPath(post.slug)} className="featured rise" style={{ "--i": 1 } as CSSProperties}>
+      <Cover post={post} eager className="featured-cover" />
       <div className="featured-text">
         <p className="featured-kicker">새 글</p>
         <h2>{post.title}</h2>
         {post.summary ? <p className="featured-sum">{post.summary}</p> : null}
         <Meta post={post} />
       </div>
-      {post.coverImage ? <Thumb src={post.coverImage} eager className="featured-img" /> : null}
     </Link>
   );
 }
@@ -65,17 +66,11 @@ export function PostList({ posts, featured = false }: { posts: PostSummary[]; fe
       </div>
     );
   }
-  const [first, ...rest] = posts;
-  const list = featured ? rest : posts;
+  if (featured) return <Featured post={posts[0]!} />;
   return (
-    <>
-      {featured && first ? <Featured post={first} /> : null}
-      {list.length > 0 && (
-        <ol className="rows">
-          {list.map((p, i) => <Row key={p.id} post={p} eager={i < 3} />)}
-        </ol>
-      )}
-    </>
+    <ol className="cards">
+      {posts.map((p, i) => <Card key={p.id} post={p} index={i} />)}
+    </ol>
   );
 }
 

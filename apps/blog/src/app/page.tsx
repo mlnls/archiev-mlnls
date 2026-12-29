@@ -11,7 +11,7 @@ export default async function HomePage() {
   return (
     <main className="list-page">
       <JsonLd data={siteGraph()} />
-      <header className="home-hero">
+      <header className="home-hero rise">
         <p className="home-kicker">mlnl 블로그</p>
         <h1>
           렌더링, 성능, 배포를
@@ -26,10 +26,10 @@ export default async function HomePage() {
       {items.length > 1 && (
         <section className="all-posts" aria-labelledby="all-posts">
           <h2 id="all-posts" className="section-title">
-            전체 글 <span>{items.length}</span>
+            지난 글 <span>{items.length - 1}</span>
           </h2>
           <TagRow tags={tags} />
-          <PostList posts={items} />
+          <PostList posts={items.slice(1)} />
         </section>
       )}
     </main>

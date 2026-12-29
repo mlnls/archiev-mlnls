@@ -23,7 +23,7 @@ export default async function TagPage({ params }: Props) {
   if (!items.length) notFound();
   return (
     <main className="list-page">
-      <header className="home-hero compact">
+      <header className="home-hero compact rise">
         <p className="home-kicker">주제</p>
         <h1>
           {tag} <span className="count">{items.length}</span>
