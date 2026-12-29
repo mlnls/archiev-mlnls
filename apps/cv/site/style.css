@@ -127,11 +127,8 @@ h4 { font-weight: 700; }
 .date { flex: none; color: var(--label); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* 경력 */
-section[aria-labelledby="work"] .body { padding: 28px; border-radius: 24px; background: var(--surface); }
-.org { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.org h3 { font-size: 19px; }
-.org-desc { margin-top: 4px; color: var(--soft); font-size: 15px; }
-.org + .org-desc { margin-top: 8px; }
+.items > .item { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; }
+.item .icon { width: 40px; height: 40px; border-radius: 12px; background: #fff; object-fit: contain; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); }
 
 /* 프로젝트 카드 */
 .body:has(> .proj) { display: grid; gap: 12px; }
@@ -147,7 +144,7 @@ section[aria-labelledby="work"] .body { padding: 28px; border-radius: 24px; back
 @media (hover: hover) { .proj .ext a:hover { text-decoration: underline; } }
 .proj .detail { margin-top: 20px; }
 .proj .sum { font-size: 17px; font-weight: 650; line-height: 1.55; letter-spacing: -0.025em; color: var(--ink); }
-.proj b, .desc b { font-weight: 650; color: var(--ink); }
+.proj b { font-weight: 650; color: var(--ink); }
 .proj ul:not(.stack, .cases) { margin-top: 12px; padding: 0; list-style: none; font-size: 15px; line-height: 1.7; color: var(--soft); }
 .proj ul:not(.stack, .cases) li { position: relative; padding-left: 16px; }
 .proj ul:not(.stack, .cases) li + li { margin-top: 6px; }
@@ -180,7 +177,6 @@ section[aria-labelledby="work"] .body { padding: 28px; border-radius: 24px; back
 .rows > * + * { border-top: 1px solid var(--rule); }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
 .row p:not(.date) { font-weight: 600; }
-.desc { margin-top: 6px; color: var(--soft); font-size: 14.5px; }
 .sub { margin-left: 8px; color: var(--muted); font-size: 13px; font-weight: 450; }
 
 /* 기술 */
@@ -207,7 +203,10 @@ section[aria-labelledby="work"] .body { padding: 28px; border-radius: 24px; back
   .rows, .skills { padding-inline: 20px; }
   .skills { grid-template-columns: minmax(0, 1fr); }
   .skills dd { padding-top: 0; border-top: 0 !important; }
-  .row, .org { flex-direction: column; gap: 2px; }
+  .row { flex-direction: column; gap: 2px; }
+  .items > .item { grid-template-columns: 40px minmax(0, 1fr); }
+  .items .icon { grid-row: span 2; }
+  .items .date { grid-column: 2; }
   .sub { display: block; margin: 2px 0 0; }
 }
 
@@ -221,7 +220,7 @@ section[aria-labelledby="work"] .body { padding: 28px; border-radius: 24px; back
   .page { max-width: none; padding: 0; }
   .cta { display: none; }
   .page > section { margin-top: 24px; break-inside: avoid-page; }
-  .proj, .rows, .skills, section[aria-labelledby="work"] .body { padding: 12px 0; border-radius: 0; border-top: 1px solid var(--rule); }
+  .proj, .rows, .skills { padding: 12px 0; border-radius: 0; border-top: 1px solid var(--rule); }
   .proj { break-inside: avoid; }
   .headline { font-size: 26px; }
   a { text-decoration: none; }
