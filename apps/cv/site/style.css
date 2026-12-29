@@ -115,20 +115,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .btn:active { transform: scale(0.97); }
 .photo { flex: none; width: 128px; height: auto; border-radius: 24px; }
 
-/* ---------- 숫자 카드 ---------- */
-.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(56px, 9vw, 88px); }
-.stat {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 148px; padding: 22px;
-  border-radius: 22px; background: var(--surface); text-decoration: none;
-  transition: background-color 160ms ease-out, transform 200ms var(--ease);
-}
-.stat .value { font-size: clamp(24px, 2.6vw, 30px); font-weight: 750; line-height: 1.15; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stat .label { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
-@media (hover: hover) { .stat:hover { background: var(--surface-2); color: inherit; transform: translateY(-2px); } }
-
 /* ---------- 섹션: 큰 제목 아래 카드 ---------- */
-.page > section { margin-top: clamp(64px, 10vw, 104px); }
-.page > section > h2 { margin-bottom: 20px; font-size: clamp(22px, 2.6vw, 26px); font-weight: 750; line-height: 1.35; letter-spacing: -0.035em; color: var(--strong); }
+.page > section { margin-top: clamp(40px, 6vw, 56px); }
+.page > .hero + section { margin-top: clamp(56px, 8vw, 80px); }
+.page > section > h2 { margin-bottom: 14px; font-size: clamp(22px, 2.6vw, 26px); font-weight: 750; line-height: 1.35; letter-spacing: -0.035em; color: var(--strong); }
 h3 { font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
 h3 span { margin-left: 6px; font-weight: 450; color: var(--muted); }
 h3 a { text-decoration: none; }
@@ -201,7 +191,6 @@ section[aria-labelledby="work"] .body { padding: 28px; border-radius: 24px; back
 .skills dt:not(:first-of-type), .skills dt:not(:first-of-type) + dd { border-top: 1px solid var(--rule); }
 
 @media (max-width: 860px) {
-  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .body.grid { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -211,7 +200,6 @@ section[aria-labelledby="work"] .body { padding: 28px; border-radius: 24px; back
   .photo { width: 88px; border-radius: 20px; }
   .name span { display: block; margin: 0; }
   .about { font-size: 16px; }
-  .stat { min-height: 128px; padding: 18px; }
   .proj, .grid .proj { padding: 22px 20px; }
   .proj .meta, .grid .proj .meta { grid-template-columns: 40px auto minmax(0, 1fr); grid-template-areas: "icon client client" "icon name name" ". date ext"; }
   .proj .ext { margin-left: -4px; }
@@ -224,14 +212,14 @@ section[aria-labelledby="work"] .body { padding: 28px; border-radius: 24px; back
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a, .btn, .stat { transition: none; }
+  a, .btn { transition: none; }
   .btn:active { transform: none; }
 }
 
 @media print {
   :root { --paper: #fff; --surface: #fff; --ink: #000; --soft: #222; --muted: #555; --label: #666; --rule: #ccc; --accent: #000; --accent-soft: #fff; }
   .page { max-width: none; padding: 0; }
-  .cta, .numbers { display: none; }
+  .cta { display: none; }
   .page > section { margin-top: 24px; break-inside: avoid-page; }
   .proj, .rows, .skills, section[aria-labelledby="work"] .body { padding: 12px 0; border-radius: 0; border-top: 1px solid var(--rule); }
   .proj { break-inside: avoid; }
