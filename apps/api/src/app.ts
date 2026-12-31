@@ -40,11 +40,18 @@ import {
   setJobStatus,
   setKv,
   updatePost,
+  ipsMissingGeo,
+  listVisits,
+  pruneVisits,
+  recordVisit,
+  setGeoForIp,
+  visitStats,
   type JobStatus,
   type PostInput,
 } from "@archiev/db";
 import { rescoreAll, runBatch } from "@archiev/scraper";
 import { fetchImage, FetchImageError } from "./fetchImage";
+import { GEO_ATTRIBUTION, GeoLookup, isBot } from "./geo";
 import { notifyComment, sendWebhook, WEBHOOK_KEY, WebhookUrl } from "./notify";
 import { createSession, hashPassword, RateLimiter, safeEqual, SESSION_MAX_AGE, sniffImage, verifyPassword, verifySession } from "./security";
 
@@ -59,6 +66,10 @@ export interface ApiConfig {
   allowedOrigins: string[];
   cookieDomain?: string;
   uploadDir: string;
+  /** IP 위치 DB를 둘 곳 */
+  geoDir: string;
+  /** 서버가 뜰 때 위치 DB를 미리 받을지 (운영) */
+  geoPrefetch: boolean;
   secureCookie: boolean;
 }
 
@@ -72,6 +83,8 @@ export function configFromEnv(env = process.env): ApiConfig {
     allowedOrigins: (env.ALLOWED_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     cookieDomain: env.COOKIE_DOMAIN || undefined,
     uploadDir: path.resolve(env.UPLOAD_DIR ?? ".data/uploads"),
+    geoDir: path.resolve(env.GEO_DIR ?? path.join(path.dirname(path.resolve(env.UPLOAD_DIR ?? ".data/uploads")), "geo")),
+    geoPrefetch: env.NODE_ENV === "production",
     secureCookie: env.NODE_ENV === "production",
   };
 }
@@ -113,6 +126,9 @@ export function createApp(cfg: ApiConfig) {
   const app = new Hono();
   const loginLimit = new RateLimiter(8, 15 * 60_000);
   const commentLimit = new RateLimiter(20, 10 * 60_000);
+  const visitLimit = new RateLimiter(120, 10 * 60_000);
+  const geo = new GeoLookup(cfg.geoDir);
+  if (cfg.geoPrefetch) void geo.ensureFile();
   let batchRunning = false;
 
   const isAdmin = (c: Context) => verifySession(getCookie(c, COOKIE), cfg.sessionSecret);
@@ -120,7 +136,8 @@ export function createApp(cfg: ApiConfig) {
   // 쿠키가 실리는 변경 요청은 우리 오리진에서 온 것만 받습니다 (CSRF)
   app.use("*", async (c, next) => {
     const method = c.req.method;
-    if (method !== "GET" && method !== "HEAD" && !c.req.path.startsWith("/worker/")) {
+    // /visit 은 쿠키로 무언가를 바꾸지 않고, 이력서(최상위 도메인)에서도 와야 해서 아래에서 따로 확인합니다
+    if (method !== "GET" && method !== "HEAD" && !c.req.path.startsWith("/worker/") && c.req.path !== "/visit") {
       const origin = c.req.header("origin");
       if (origin && !cfg.allowedOrigins.includes(origin)) return c.json({ error: "허용되지 않은 출처입니다" }, 403);
     }
@@ -245,12 +262,93 @@ export function createApp(cfg: ApiConfig) {
     return c.json({ ok: true });
   });
 
+  // ─────────────── 방문 기록 ───────────────
+
+  /** 우리 도메인(mlnl.cloud, *.mlnl.cloud)의 주소인지. 로컬 개발(쿠키 도메인 없음)에서는 모두 받습니다 */
+  const ownHost = (url: string | undefined) => {
+    let host = "";
+    try {
+      host = new URL(url ?? "").hostname;
+    } catch {
+      return false;
+    }
+    if (!cfg.cookieDomain) return true;
+    const base = cfg.cookieDomain.replace(/^\./, "");
+    return host === base || host.endsWith(`.${base}`);
+  };
+
+  const VisitBody = z.object({ path: z.string().max(300), referrer: z.string().max(500).optional() });
+
+  /** 이력서·블로그가 열릴 때 navigator.sendBeacon 으로 보냅니다. 본문은 text/plain 으로 온 JSON 입니다 */
+  app.post("/visit", async (c) => {
+    const origin = c.req.header("origin");
+    if (!ownHost(origin)) return c.body(null, 204);
+    const ip = clientIp(c);
+    if (!visitLimit.allow(ip)) return c.body(null, 204);
+    let body: unknown;
+    try {
+      body = JSON.parse(await c.req.text());
+    } catch {
+      return c.body(null, 204);
+    }
+    const parsed = VisitBody.safeParse(body);
+    if (!parsed.success) return c.body(null, 204);
+    const ua = c.req.header("user-agent")?.slice(0, 300);
+    // 우리 사이트 안에서 옮겨 다닌 건 유입 경로가 아니므로 비웁니다
+    const internal = (url: string) => {
+      try {
+        const host = new URL(url).hostname;
+        return host === new URL(origin!).hostname || (Boolean(cfg.cookieDomain) && ownHost(url));
+      } catch {
+        return false;
+      }
+    };
+    const referrer = parsed.data.referrer && !internal(parsed.data.referrer) ? parsed.data.referrer : null;
+    await recordVisit(await getDb(), {
+      site: new URL(origin!).hostname.startsWith("blog.") ? "blog" : "cv",
+      path: parsed.data.path || "/",
+      referrer,
+      ip,
+      userAgent: ua ?? null,
+      bot: isBot(ua),
+      me: isAdmin(c),
+    });
+    return c.body(null, 204);
+  });
+
   // ─────────────── 블로그 (관리자) ───────────────
 
   const admin = new Hono();
   admin.use("*", requireAdmin);
 
   admin.get("/posts", async (c) => c.json(await listAllPosts(await getDb())));
+
+  /** 방문 기록. 볼 때마다 위치가 없는 IP를 채우고 180일 지난 기록은 지웁니다 */
+  admin.get("/visits", async (c) => {
+    const db = await getDb();
+    const days = Math.min(Math.max(Number(c.req.query("days")) || 7, 1), 180);
+    const q = {
+      since: new Date(Date.now() - days * 86_400_000),
+      includeBots: c.req.query("bots") === "1",
+      includeMe: c.req.query("me") === "1",
+      limit: 300,
+    };
+    let geoReady = true;
+    try {
+      const ips = await ipsMissingGeo(db);
+      if (ips.length) {
+        const found = await geo.lookup(ips);
+        if (!found) geoReady = false;
+        else for (const [ip, g] of found) await setGeoForIp(db, ip, g);
+      }
+    } catch (e) {
+      geoReady = false;
+      console.warn("geo lookup failed:", (e as Error).message);
+    }
+    await pruneVisits(db, new Date(Date.now() - 180 * 86_400_000));
+    const [stats, rows] = await Promise.all([visitStats(db, q), listVisits(db, q)]);
+    return c.json({ days, stats, visits: rows, geoReady, geoDownloading: geo.downloading, attribution: GEO_ATTRIBUTION });
+  });
 
   admin.get("/posts/:id", async (c) => {
     const post = await getPostById(await getDb(), Number(c.req.param("id")));

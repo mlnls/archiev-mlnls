@@ -123,5 +123,6 @@ $ <span class="hljs-comment"># 다시 10번 요청한 뒤</span>
     </article>
     <nav class="pager" aria-label="이전 · 다음 사례"><a href="/portfolio/">← 목차</a><a href="/portfolio/seo-first-html/">1.2 검색엔진이 읽을 수 있는 첫 화면 →</a></nav>
   </main>
+  <script>navigator.sendBeacon && navigator.sendBeacon("https://blog.mlnl.site/api/visit", JSON.stringify({ path: location.pathname, referrer: document.referrer }));</script>
 </body>
 </html>

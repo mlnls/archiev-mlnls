@@ -10,6 +10,8 @@ const AMPLITUDE_KEY = process.env.NEXT_PUBLIC_AMPLITUDE_KEY;
 /** 글쓰기와 관리 화면은 내 방문이므로 집계하지 않습니다 */
 const isPrivatePath = (path: string) => /^\/(?:write|manage|login)(?:\/|$)/.test(path);
 
+let firstView = true;
+
 let amplitude: Promise<typeof import("@amplitude/analytics-browser")> | null = null;
 
 function startAmplitude(key: string) {
@@ -26,6 +28,14 @@ function startAmplitude(key: string) {
 export function Analytics() {
   const pathname = usePathname();
   const hidden = isPrivatePath(pathname);
+
+  // 우리 서버에도 방문을 남깁니다 (관리 > 방문자). 첫 화면만 바깥 유입 경로를 함께 보냅니다
+  useEffect(() => {
+    if (hidden || !navigator.sendBeacon) return;
+    const referrer = firstView ? document.referrer : "";
+    firstView = false;
+    navigator.sendBeacon("/api/visit", JSON.stringify({ path: pathname, referrer }));
+  }, [pathname, hidden]);
 
   useEffect(() => {
     if (GA_ID) (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = hidden;

@@ -492,5 +492,7 @@
       </dl>
     </section>
   </main>
+  <!-- 방문 기록: 어느 페이지에 들어왔는지만 보냅니다. mlnl.site 는 이미지를 만들 때 실제 도메인으로 바뀝니다 -->
+  <script>navigator.sendBeacon && navigator.sendBeacon("https://blog.mlnl.site/api/visit", JSON.stringify({ path: location.pathname, referrer: document.referrer }));</script>
 </body>
 </html>
