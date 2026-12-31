@@ -165,5 +165,6 @@
       </ol>
     </section>
   </main>
+  <script>navigator.sendBeacon && navigator.sendBeacon("https://blog.mlnl.site/api/visit", JSON.stringify({ path: location.pathname, referrer: document.referrer }));</script>
 </body>
 </html>

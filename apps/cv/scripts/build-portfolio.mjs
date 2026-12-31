@@ -22,6 +22,9 @@ import yaml from "highlight.js/lib/languages/yaml";
 
 import { themes, cases } from "../content/portfolio.mjs";
 
+// 방문 기록 신호. 이력서 첫 화면(site/index.html)과 같은 줄입니다
+const VISIT = `  <script>navigator.sendBeacon && navigator.sendBeacon("https://blog.mlnl.site/api/visit", JSON.stringify({ path: location.pathname, referrer: document.referrer }));</script>`;
+
 for (const [name, lang] of Object.entries({ apache, bash, diff, ini, javascript, json, markdown: markdownLang, php, typescript, xml, yaml })) hljs.registerLanguage(name, lang);
 
 /** 코드 블록 언어: ```<키> <파일 이름> → [화면에 보일 이름, highlight.js 언어 (없으면 색 없이)] */
@@ -236,6 +239,7 @@ function indexPage() {
     </header>
     ${sections}
   </main>
+${VISIT}
 </body>
 </html>
 `;
@@ -296,6 +300,7 @@ function casePage(c, k) {
       next ? `<a href="/portfolio/${next.slug}/">${next.no} ${esc(next.title)} →</a>` : `<a href="/portfolio/">목차 →</a>`
     }</nav>
   </main>
+${VISIT}
 </body>
 </html>
 `;

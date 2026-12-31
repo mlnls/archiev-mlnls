@@ -16,6 +16,7 @@ export function AdminLinks() {
   return (
     <>
       <Link href="/manage" aria-current={path === "/manage" ? "page" : undefined}>글 관리</Link>
+      <Link href="/manage/visits" aria-current={path === "/manage/visits" ? "page" : undefined}>방문자</Link>
       <Link href="/write" aria-current={path === "/write" ? "page" : undefined}>글쓰기</Link>
     </>
   );

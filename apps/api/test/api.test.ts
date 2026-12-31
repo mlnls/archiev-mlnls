@@ -6,6 +6,7 @@ import { closeDb, getDb, jobs, saveProfile } from "@archiev/db";
 import profileJson from "../../../data/profile.example.json";
 import { createApp, type ApiConfig } from "../src/app";
 import { fetchImage, FetchImageError, isPublicAddress, unwrapNotionImage } from "../src/fetchImage";
+import { describe as describeGeo, isBot } from "../src/geo";
 import { webhookPayload } from "../src/notify";
 import { hashPassword } from "../src/security";
 
@@ -35,6 +36,8 @@ beforeAll(async () => {
     blogInternalUrl: "",
     allowedOrigins: [ORIGIN],
     uploadDir,
+    geoDir: path.join(uploadDir, "geo"),
+    geoPrefetch: false,
     secureCookie: false,
   };
   app = createApp(cfg).app;
@@ -331,5 +334,71 @@ describe("resume queue", () => {
   it("reports the worker online after it polls", async () => {
     const status = (await (await send("GET", "/employ/status")).json()) as { worker: { online: boolean } };
     expect(status.worker.online).toBe(true);
+  });
+});
+
+describe("visits", () => {
+  const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36";
+  // sendBeacon 은 text/plain 으로 보냅니다
+  const beacon = (target: ReturnType<typeof createApp>["app"], body: unknown, headers: Record<string, string>) =>
+    target.request("/visit", { method: "POST", headers: { "content-type": "text/plain;charset=UTF-8", ...headers }, body: JSON.stringify(body) });
+
+  type VisitsResponse = { stats: { total: number; uniqueIps: number }; visits: { site: string; path: string; ip: string; referrer: string | null; bot: boolean; me: boolean }[]; geoReady: boolean };
+
+  it("records a page view from our sites, and leaves out bots and my own visits by default", async () => {
+    const h = { origin: "https://mlnl.site", "user-agent": UA, "x-forwarded-for": "203.0.113.7, 10.0.0.1" };
+    expect((await beacon(app, { path: "/", referrer: "https://www.google.com/" }, h)).status).toBe(204);
+    await beacon(app, { path: "/portfolio/", referrer: "https://mlnl.site/" }, { ...h });
+    await beacon(app, { path: "/" }, { ...h, "user-agent": "Googlebot/2.1" });
+    await beacon(app, { path: "/posts/a" }, { ...h, origin: "https://blog.mlnl.site", cookie });
+
+    const res = await send("GET", "/admin/visits?days=1");
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as VisitsResponse;
+    expect(data.visits.map((v) => [v.site, v.path])).toEqual([["cv", "/portfolio/"], ["cv", "/"]]);
+    expect(data.visits[1]!.ip).toBe("203.0.113.7");
+    expect(data.visits[1]!.referrer).toBe("https://www.google.com/");
+    expect(data.visits[0]!.referrer).toBeNull(); // 우리 사이트 안에서 이동
+    expect(data.stats).toMatchObject({ total: 2, uniqueIps: 1 });
+    expect(data.geoReady).toBe(false); // 테스트에는 위치 DB가 없습니다
+
+    const all = (await (await send("GET", "/admin/visits?days=1&bots=1&me=1")).json()) as VisitsResponse;
+    expect(all.visits.find((v) => v.bot)?.path).toBe("/");
+    expect(all.visits.find((v) => v.me)).toMatchObject({ site: "blog", path: "/posts/a" });
+  });
+
+  it("ignores beacons from other sites and broken bodies", async () => {
+    const strict = createApp({ ...cfg, cookieDomain: ".mlnl.site" }).app;
+    const before = ((await (await send("GET", "/admin/visits?days=1&bots=1&me=1")).json()) as VisitsResponse).stats.total;
+    await beacon(strict, { path: "/" }, { origin: "https://evil.example", "user-agent": UA });
+    await strict.request("/visit", { method: "POST", headers: { origin: "https://mlnl.site" }, body: "not json" });
+    await beacon(strict, { path: "/ok" }, { origin: "https://mlnl.site", "user-agent": UA });
+    const after = ((await (await send("GET", "/admin/visits?days=1&bots=1&me=1")).json()) as VisitsResponse).stats.total;
+    expect(after - before).toBe(1);
+  });
+
+  it("needs admin to read", async () => {
+    const saved = cookie;
+    cookie = "";
+    expect((await send("GET", "/admin/visits")).status).toBe(401);
+    cookie = saved;
+  });
+
+  it("names places in Korean when the DB has it, else English", () => {
+    expect(
+      describeGeo({
+        country: { names: { en: "South Korea", ko: "대한민국" } },
+        subdivisions: [{ names: { en: "Seoul" } }],
+        city: { names: { en: "Seongnam-si (Daewangpangyo-ro)" } },
+      } as never),
+    ).toEqual({ country: "대한민국", region: "Seoul", city: "Seongnam-si" });
+    expect(describeGeo(null)).toEqual({ country: null, region: null, city: null });
+  });
+
+  it("spots crawlers and scripts", () => {
+    expect(isBot("Mozilla/5.0 (compatible; Googlebot/2.1)")).toBe(true);
+    expect(isBot("curl/8.4")).toBe(true);
+    expect(isBot(undefined)).toBe(true);
+    expect(isBot(UA)).toBe(false);
   });
 });

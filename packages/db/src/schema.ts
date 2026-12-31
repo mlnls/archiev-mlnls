@@ -204,3 +204,33 @@ export const kv = sqliteTable("kv", {
 export type PostRow = typeof posts.$inferSelect;
 export type CommentRow = typeof comments.$inferSelect;
 export type ResumeJobRow = typeof resumeJobs.$inferSelect;
+
+// ─────────────── 방문 기록 ───────────────
+
+/**
+ * mlnl.cloud(이력서)와 블로그에 들어온 기록. 페이지가 열릴 때 보내는 신호 하나가 한 줄입니다.
+ * 위치(country/region/city)는 관리자 화면을 열 때 서버에 둔 위치 DB로 채웁니다.
+ */
+export const visits = sqliteTable(
+  "visits",
+  {
+    id: serial("id"),
+    at: tsz("at").notNull().$defaultFn(now),
+    /** cv | blog */
+    site: text("site").notNull(),
+    path: text("path").notNull(),
+    referrer: text("referrer"),
+    ip: text("ip").notNull(),
+    userAgent: text("user_agent"),
+    bot: bool("bot").notNull().default(false),
+    /** 관리자로 로그인한 채 들어온 기록 (내 방문) */
+    me: bool("me").notNull().default(false),
+    country: text("country"),
+    region: text("region"),
+    city: text("city"),
+    geoAt: tsz("geo_at"),
+  },
+  (t) => [index("visits_at_idx").on(t.at), index("visits_ip_idx").on(t.ip)],
+);
+
+export type VisitRow = typeof visits.$inferSelect;
